@@ -51,6 +51,18 @@ const App = () => {
     }
   };
 
+  const handleUpdateConfig = async (cell, model) => {
+    const name = model.trim();
+    if (!name) return fetchStatus(); // Left empty: show the model still in use.
+    try {
+      const res = await axios.post('http://localhost:8000/config/models', { [cell]: name });
+      setActiveModels(res.data.active_models);
+    } catch (err) {
+      console.error("Model update failed:", err);
+      fetchStatus();
+    }
+  };
+
   const adjustTextarea = () => {
     if (textareaRef.current) {
       textareaRef.current.style.height = 'auto';
@@ -72,7 +84,7 @@ const App = () => {
       await new Promise(r => setTimeout(r, 800));
       
       setCurrentStep('Synth');
-      await new Promise(r => setTimeout(rOffset => rOffset, 800));
+      await new Promise(r => setTimeout(r, 800));
       
       setCurrentStep('Cortex');
       const response = await axios.post('http://localhost:8000/diagnose', { text: userMsg });
@@ -286,7 +298,8 @@ const App = () => {
                   <input 
                     type="text" 
                     value={model} 
-                    onChange={(e) => handleUpdateConfig(cell, e.target.value)}
+                    onChange={(e) => setActiveModels(prev => ({ ...prev, [cell]: e.target.value }))}
+                    onBlur={(e) => handleUpdateConfig(cell, e.target.value)}
                     className="w-full bg-white/5 border border-white/5 rounded-xl p-4 text-xs font-mono text-cyan-200 outline-none focus:border-cyan-500/30"
                   />
                 </div>

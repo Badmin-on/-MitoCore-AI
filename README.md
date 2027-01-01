@@ -32,13 +32,16 @@ MitoCore-AI addresses the "VRAM Wall" by treating model serving as a biological 
 ## ⚡ Key Technologies
 - **vLLM PagedAttention:** Near-zero KV cache fragmentation, allowing 4096+ tokens on 8GB hardware.
 - **Multi-LoRA Serving:** Shared core weights with dynamic expertise swapping to minimize VRAM footprint.
-- **Feedback Memory (arXiv:2603.12091):** Iterative refinement loop that improves diagnostic quality over multiple turns.
+- **Feedback Memory (arXiv:2603.12091):** Iterative refinement loop that improves answers over multiple turns.
 - **Decentralized Coordination (arXiv:2603.12096):** Cell-to-cell communication that prevents global state bottlenecks.
 
 ---
 
 ## 🚀 One-Click Installation
-MitoCore-AI is designed for immediate deployment in clinical environments.
+MitoCore-AI runs entirely on your own computer.
+
+> [!WARNING]
+> This is an experimental prototype. It has not been clinically tested and must not be used for diagnosis, treatment or any other medical decision.
 
 ### 1. Requirements
 - **OS:** Windows / Linux / macOS
@@ -48,7 +51,7 @@ MitoCore-AI is designed for immediate deployment in clinical environments.
 ### 2. Setup
 Clone the repository and run the automated installer:
 ```powershell
-git clone https://github.com/Alex/MitoCore-AI.git
+git clone https://github.com/Badmin-on/-MitoCore-AI.git MitoCore-AI
 cd MitoCore-AI
 ./setup_hospital.ps1
 ```

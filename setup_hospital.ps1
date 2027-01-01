@@ -22,9 +22,19 @@ if ($totalRAM -lt 8) {
     Write-Warning "[-] Warning: Less than 8GB RAM detected. Mitochondrial Failure (OOM) is likely."
 }
 
-# 2. Model Provisioning (Smart Cache Check)
+# 2. Python Environment Setup
+Write-Host "[+] Setting up Python Virtual Environment..." -ForegroundColor Yellow
+if (-not (Test-Path "venv")) {
+    python -m venv venv
+}
+
+# Install requirements
+./venv/Scripts/pip install fastapi uvicorn requests python-dotenv psutil
+
+# 3. Model Provisioning (Smart Cache Check)
 Write-Host "[+] Provisioning Core Cellular Models..." -ForegroundColor Yellow
-$requiredModels = @("llama3.2:1b", "phi3.5:latest", "exaone3.5:2.4b", "qwen2.5:1.5b")
+# The same list the backend picks for this hardware
+$requiredModels = ./venv/Scripts/python src/profiler.py --models
 $installedModels = (ollama list) | ForEach-Object { ($_ -split '\s+')[0] }
 
 foreach ($model in $requiredModels) {
@@ -35,15 +45,6 @@ foreach ($model in $requiredModels) {
         ollama pull $model
     }
 }
-
-# 3. Python Environment Setup
-Write-Host "[+] Setting up Python Virtual Environment..." -ForegroundColor Yellow
-if (-not (Test-Path "venv")) {
-    python -m venv venv
-}
-
-# Install requirements
-./venv/Scripts/pip install fastapi uvicorn requests python-dotenv
 
 # 4. vLLM-Compatible Backend Logic (Placeholder for Phase 5)
 Write-Host "[+] Preparing vLLM-Inspired Orchestration Layer..." -ForegroundColor Yellow

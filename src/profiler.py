@@ -1,6 +1,7 @@
 import psutil
 import subprocess
 import json
+import sys
 import logging
 
 # @service[HardwareProfiler] layer:BACKEND
@@ -63,7 +64,7 @@ class HardwareProfiler:
             },
             "Survivor": {
                 "Matrix": "exaone3.5:2.4b",
-                "Synth": "phi3.5:mini",
+                "Synth": "phi3.5:latest",
                 "Cortex": "llama3.2:1b",
                 "Echo": "qwen2.5:1.5b"
             }
@@ -71,4 +72,9 @@ class HardwareProfiler:
         return suites.get(tier, suites["Survivor"])
 
 if __name__ == "__main__":
-    print(json.dumps(HardwareProfiler.get_hardware_profile(), indent=2))
+    profile = HardwareProfiler.get_hardware_profile()
+    if "--models" in sys.argv:
+        # One model name per line, for the setup script.
+        print("\n".join(HardwareProfiler.get_optimal_models(profile["tier"]).values()))
+    else:
+        print(json.dumps(profile, indent=2))

@@ -4,19 +4,19 @@ import {
   MessageSquare, 
   Settings, 
   Cpu, 
-  Shield, 
   Brain, 
   Send, 
   User, 
   Zap, 
-  Check, 
   Maximize2,
-  Terminal,
   Server
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import axios from 'axios';
 import './index.css';
+
+const API = 'http://localhost:8000';
+const CELLS = ['Matrix', 'Synth', 'Cortex'];
 
 // @service[MitoCoreConversationalUI] layer:FRONTEND
 const App = () => {
@@ -24,6 +24,7 @@ const App = () => {
   const [messages, setMessages] = useState([]);
   const [isProcessing, setIsProcessing] = useState(false);
   const [hwProfile, setHwProfile] = useState(null);
+  const [health, setHealth] = useState(null); // null until the first check
   const [activeModels, setActiveModels] = useState({});
   const [showConfig, setShowConfig] = useState(false);
   const [currentStep, setCurrentStep] = useState(null); // 'Matrix', 'Synth', 'Cortex'
@@ -43,10 +44,12 @@ const App = () => {
 
   const fetchStatus = async () => {
     try {
-      const res = await axios.get('http://localhost:8000/status');
+      const res = await axios.get(`${API}/status`);
       setHwProfile(res.data.profile);
       setActiveModels(res.data.models);
+      setHealth({ backend: true, ollama: res.data.ollama, missing: res.data.missing });
     } catch (err) {
+      setHealth({ backend: false });
       console.error("Status check failed:", err);
     }
   };
@@ -55,7 +58,7 @@ const App = () => {
     const name = model.trim();
     if (!name) return fetchStatus(); // Left empty: show the model still in use.
     try {
-      const res = await axios.post('http://localhost:8000/config/models', { [cell]: name });
+      const res = await axios.post(`${API}/config/models`, { [cell]: name });
       setActiveModels(res.data.active_models);
     } catch (err) {
       console.error("Model update failed:", err);
@@ -78,24 +81,40 @@ const App = () => {
     setMessages(prev => [...prev, { role: 'user', content: userMsg }]);
     setIsProcessing(true);
     
+    const steps = [];
     try {
-      // Step-by-step neural progression
       setCurrentStep('Matrix');
-      await new Promise(r => setTimeout(r, 800));
-      
-      setCurrentStep('Synth');
-      await new Promise(r => setTimeout(r, 800));
-      
-      setCurrentStep('Cortex');
-      const response = await axios.post('http://localhost:8000/diagnose', { text: userMsg });
-      
-      setMessages(prev => [...prev, { 
-        role: 'assistant', 
-        content: response.data.result,
-        metadata: response.data.metadata 
-      }]);
+      const history = messages.filter(m => m.role !== 'error').map(({ role, content }) => ({ role, content }));
+      const res = await fetch(`${API}/chat`, {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ text: userMsg, history })
+      });
+      if (!res.ok) throw new Error(`The backend answered ${res.status}.`);
+
+      // Each line is one finished cell, so the progress shown is the real progress.
+      const reader = res.body.pipeThrough(new TextDecoderStream()).getReader();
+      let rest = '', finished = false;
+      for (;;) {
+        const { value, done } = await reader.read();
+        if (done) break;
+        const lines = (rest + value).split('\n');
+        rest = lines.pop();
+        for (const event of lines.filter(Boolean).map(l => JSON.parse(l))) {
+          if (event.error) throw new Error(event.error);
+          if (event.done) {
+            finished = true;
+            setMessages(prev => [...prev, { role: 'assistant', content: steps.at(-1).text, steps: steps.slice(0, -1), metadata: event }]);
+          } else {
+            steps.push(event);
+            setCurrentStep(CELLS[steps.length] ?? 'Cortex');
+          }
+        }
+      }
+      if (!finished) throw new Error('The answer stopped halfway. Please try again.');
     } catch (err) {
-      setMessages(prev => [...prev, { role: 'error', content: `Neural fracture: ${err.message}` }]);
+      const offline = err instanceof TypeError;
+      setMessages(prev => [...prev, { role: 'error', content: offline ? 'The backend is not running. Start it with start_hospital.ps1.' : err.message }]);
     } finally {
       setIsProcessing(false);
       setCurrentStep(null);
@@ -104,7 +123,7 @@ const App = () => {
   };
 
   return (
-    <div className="flex h-screen w-full text-white relative">
+    <div className="app-shell flex h-screen w-full text-white relative">
       {/* Ambient Viral Elements */}
       <div className="ambient-bg" />
       <div className="glow-orb-top" />
@@ -116,7 +135,7 @@ const App = () => {
           <span>New Session</span>
         </button>
         
-        <div className="flex-1 space-y-2 overflow-y-auto mt-2">
+        <div className="streams flex-1 space-y-2 overflow-y-auto mt-2">
           <div className="text-[10px] font-black text-gray-500 uppercase tracking-widest pl-2 mb-4 opacity-70">Active Streams</div>
           <div className="flex items-center gap-3 p-3 bg-white/5 rounded-xl cursor-default border border-white/5 shadow-inner">
             <MessageSquare size={16} className="text-cyan-400" />
@@ -138,7 +157,7 @@ const App = () => {
           <div className="h-1.5 w-full bg-black/50 rounded-full overflow-hidden border border-white/5">
             <motion.div 
               initial={{ width: 0 }}
-              animate={{ width: `${(hwProfile?.vram_free_gb / hwProfile?.vram_total_gb) * 100}%` }}
+              animate={{ width: `${hwProfile?.vram_total_gb ? (hwProfile.vram_free_gb / hwProfile.vram_total_gb) * 100 : 0}%` }}
               className="h-full bg-cyan-500 shadow-[0_0_15px_#06b6d4]"
             />
           </div>
@@ -161,8 +180,8 @@ const App = () => {
         <header className="chat-header">
           <div className="chat-header-pill">
             <span className="flex items-center gap-2 text-[#94a3b8]">
-              <Server size={12} className="text-green-400" /> 
-              VLLM_ENGINE
+              <Server size={12} className={health?.ollama ? 'text-green-400' : 'text-amber-400'} /> 
+              {!health ? 'CHECKING' : !health.backend ? 'BACKEND OFF' : health.ollama ? 'OLLAMA READY' : 'OLLAMA OFF'}
             </span>
             <div className="w-px h-4 bg-white/10" />
             <span className="flex items-center gap-2 text-cyan-400">
@@ -184,6 +203,14 @@ const App = () => {
             </div>
           )}
 
+          {health && (!health.backend || !health.ollama || health.missing.length > 0) && (
+            <div role="status" className="max-w-2xl mx-6 mb-4 p-4 rounded-xl border border-amber-400/40 text-sm text-amber-200">
+              {!health.backend ? 'The backend is not running. Start it with start_hospital.ps1.'
+                : !health.ollama ? 'Ollama is not running. Start it, then try again.'
+                : `Not installed yet: ${health.missing.join(', ')}. Run "ollama pull" for each.`}
+            </div>
+          )}
+
           {messages.map((msg, idx) => (
             <div key={idx} className={`message-wrapper ${msg.role === 'assistant' ? 'bg-white/[0.01] border-y border-white/[0.02]' : ''}`}>
               <div className={`message-avatar ${msg.role === 'user' ? 'user-avatar' : 'ai-avatar'}`}>
@@ -191,12 +218,23 @@ const App = () => {
               </div>
               <div className="message-content">
                 <div className="font-mono text-[10px] text-gray-500 uppercase tracking-[0.2em] mb-2 font-bold flex items-center gap-2">
-                  {msg.role === 'user' ? 'Commander' : 'MitoCore Nucleus'}
+                  {msg.role === 'user' ? 'You' : msg.role === 'error' ? 'Could not answer' : 'MitoCore Nucleus'}
                 </div>
                 {msg.content}
+                {msg.steps?.length > 0 && (
+                  <details className="mt-4 text-sm text-gray-400">
+                    <summary className="cursor-pointer">How the cells got here</summary>
+                    {msg.steps.map(s => (
+                      <div key={s.cell} className="mt-3 pl-4 border-l border-white/10">
+                        <div className="text-xs text-cyan-400">{s.cell} · {s.model}</div>
+                        {s.text}
+                      </div>
+                    ))}
+                  </details>
+                )}
                 {msg.metadata && (
                   <div className="meta-block">
-                    <span className="text-cyan-400 flex items-center gap-2"><Zap size={10}/> {msg.metadata.latency}</span>
+                    <span className="text-cyan-400 flex items-center gap-2"><Zap size={10}/> {msg.metadata.seconds}s</span>
                     <span className="text-purple-400 border-l border-white/10 pl-4">{msg.metadata.tier} SUITE</span>
                   </div>
                 )}
@@ -258,16 +296,18 @@ const App = () => {
                 adjustTextarea();
               }}
               onKeyDown={(e) => {
-                if (e.key === 'Enter' && !e.shiftKey) {
+                if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing) {
                   e.preventDefault();
                   handleSend();
                 }
               }}
-              placeholder="Inject neural directive..."
+              placeholder="Ask anything..."
+              aria-label="Message"
               className="chat-input"
             />
             <button 
               onClick={handleSend}
+              aria-label="Send"
               disabled={!input.trim() || isProcessing}
               className="send-btn"
             >
@@ -288,15 +328,16 @@ const App = () => {
           >
             <div className="flex items-center justify-between">
               <h2 className="text-xs font-black tracking-[0.3em] uppercase text-gray-500">Engine Settings</h2>
-              <button onClick={() => setShowConfig(false)} className="text-gray-500 hover:text-white"><Plus size={18} className="rotate-45" /></button>
+              <button onClick={() => setShowConfig(false)} aria-label="Close settings" className="text-gray-500 hover:text-white"><Plus size={18} className="rotate-45" /></button>
             </div>
 
             <div className="space-y-8">
               {Object.entries(activeModels).map(([cell, model]) => (
                 <div key={cell} className="space-y-3">
-                  <label className="text-[10px] text-gray-500 font-bold uppercase tracking-widest">{cell} Specialist</label>
+                  <label className="text-[10px] text-gray-500 font-bold uppercase tracking-widest">{cell} Specialist{cell === 'Echo' && ' (not used yet)'}</label>
                   <input 
-                    type="text" 
+                    type="text"
+                    aria-label={`${cell} model`}
                     value={model} 
                     onChange={(e) => setActiveModels(prev => ({ ...prev, [cell]: e.target.value }))}
                     onBlur={(e) => handleUpdateConfig(cell, e.target.value)}
@@ -322,17 +363,5 @@ const App = () => {
     </div>
   );
 };
-
-const CellStatus = ({ name, active, power }) => (
-  <div className={`p-4 rounded-2xl border transition-all duration-500 flex items-center justify-between ${
-    active ? 'bg-cyan-500/10 border-cyan-500/30' : 'bg-transparent border-white/5 opacity-20'
-  }`}>
-    <div className="flex items-center gap-4">
-      <div className={`w-3 h-3 rounded-full ${active ? 'bg-cyan-500 shadow-[0_0_10px_#06b6d4]' : 'bg-gray-700'}`} />
-      <span className={`text-xs font-black tracking-widest uppercase ${active ? 'text-white' : 'text-gray-500'}`}>{name} Cell</span>
-    </div>
-    <span className="text-[9px] font-mono text-cyan-400/50 font-bold tracking-tighter">{power?.split(':')[0]}</span>
-  </div>
-);
 
 export default App;

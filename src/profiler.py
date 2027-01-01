@@ -75,6 +75,8 @@ if __name__ == "__main__":
     profile = HardwareProfiler.get_hardware_profile()
     if "--models" in sys.argv:
         # One model name per line, for the setup script.
-        print("\n".join(HardwareProfiler.get_optimal_models(profile["tier"]).values()))
+        # Echo is planned but not used yet, so its model is not downloaded.
+        models = HardwareProfiler.get_optimal_models(profile["tier"])
+        print("\n".join(m for cell, m in models.items() if cell != "Echo"))
     else:
         print(json.dumps(profile, indent=2))

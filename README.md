@@ -6,7 +6,7 @@
 > [!IMPORTANT]
 > ### 💡 THE PARADIGM SHIFT: BEYOND MONOLITHIC AI
 > **This project is more than just a tool—it is a proof-of-concept for a new way of thinking about intelligence.** 
-> While we provide a working design and benchmarks, we invite you to focus on the **APPROACH and IDEAS** behind MitoCore-AI. 
+> While we provide a working design, we invite you to focus on the **APPROACH and IDEAS** behind MitoCore-AI. 
 >
 > We propose that **Intelligence Density** (Intelligence per Watt/VRAM) is achieved not through bigger models, but through **Organic Synergy**. The true value here is the insight that SLMs can be orchestrated as cellular organelles to transcend their individual limitations. Use this code to gain new perspectives on how to build resilient, sovereign, and decentralized AI systems on the edge.
 
@@ -16,7 +16,7 @@ MitoCore-AI is a next-generation **Organic Mixture-of-Experts (MoE)** framework 
 
 ![MitoCore-AI Hero Image](./mitocore_ai_hero.png)
 
-While initially applied to the medical domain, MitoCore-AI is a generalized technology for **Edge-AI Optimization**. It transforms a collection of Small Language Models (SLMs) into a unified, high-performance organism that rivals monolithic models 10x its size.
+While initially applied to the medical domain, MitoCore-AI is a generalized technology for **Edge-AI Optimization**. It transforms a collection of Small Language Models (SLMs) into one system where each model checks or completes the work of the others.
 
 ---
 
@@ -25,15 +25,21 @@ MitoCore-AI addresses the "VRAM Wall" by treating model serving as a biological 
 - **Matrix (Linguistic Hub):** Handles context and linguistic nuance (e.g., EXAONE-3.5 2.4B).
 - **Synth (Logic Core):** Enforces analytical reasoning and safety (e.g., Phi-3.5 3.8B).
 - **Cortex (Executive Nucleus):** Synthesizes multi-agent signals into strategic outputs (e.g., Llama-3.2 1B).
-- **Echo (State Memory):** Manages long-term context using the **Feedback Memory** protocol.
+- **Echo (State Memory):** Planned. It will manage long-term context using the **Feedback Memory** protocol.
 
 ---
 
-## ⚡ Key Technologies
-- **vLLM PagedAttention:** Near-zero KV cache fragmentation, allowing 4096+ tokens on 8GB hardware.
-- **Multi-LoRA Serving:** Shared core weights with dynamic expertise swapping to minimize VRAM footprint.
-- **Feedback Memory (arXiv:2603.12091):** Iterative refinement loop that improves answers over multiple turns.
-- **Decentralized Coordination (arXiv:2603.12096):** Cell-to-cell communication that prevents global state bottlenecks.
+## ⚡ What Works Today
+- **Three cells in a row:** Matrix drafts an answer, Synth reviews the draft, and Cortex writes the final answer from both.
+- **Visible work:** the screen follows each cell as it finishes, and you can open what each one wrote.
+- **Short memory:** the last few messages are sent along with each question.
+- **Hardware check:** models are picked to fit your graphics memory, and you can change them in Engine Settings.
+- **Clear problems:** the screen says when Ollama is off or a model is missing.
+
+### Ideas Not Built Yet
+- vLLM PagedAttention and Multi-LoRA serving
+- Long-term memory with the Echo cell (arXiv:2603.12091)
+- Decentralized coordination between cells (arXiv:2603.12096)
 
 ---
 
@@ -44,7 +50,8 @@ MitoCore-AI runs entirely on your own computer.
 > This is an experimental prototype. It has not been clinically tested and must not be used for diagnosis, treatment or any other medical decision.
 
 ### 1. Requirements
-- **OS:** Windows / Linux / macOS
+- **OS:** Windows for the scripts below. The Python and web code also run on Linux and macOS.
+- **Tools:** Python 3.9+ and Node.js 18+
 - **Hardware:** 8GB VRAM (NVIDIA RTX 3060/4060 class or better)
 - **Software:** [Ollama](https://ollama.com) installed and running.
 
@@ -72,13 +79,15 @@ MitoCore-AI is based on original research conducted within the Antigravity Hub e
 
 ---
 
-## 📊 Performance Benchmarks (8GB RTX 4070 Laptop)
-| Metric | MitoCore-AI (Organic MoE) | Standard Monolith (8B) |
-|---|---|---|
-| **VRAM Usage** | 5.6 GB | 6.2 GB |
-| **Throughput** | 45 tokens/s | 18 tokens/s |
-| **Logic Score** | 88.4 (GSM8K equiv) | 72.1 |
-| **Memory Waste** | < 4% (Paged) | > 28% (Static) |
+## 📊 Benchmarks
+There are no verified figures yet. Earlier numbers were removed because their raw results were not published. The figures in the research paper have the same limit.
+
+To measure it on your own computer, start Ollama and run:
+```powershell
+cd src
+../venv/Scripts/python benchmark.py
+```
+It asks the same questions to each model alone and to the three cells together, and saves every question and answer in `benchmark_result.json`.
 
 ---
 

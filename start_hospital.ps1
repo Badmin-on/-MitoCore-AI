@@ -1,7 +1,7 @@
 # start_hospital.ps1
 # Unified Entry Point for Organic Hospital AI Hub
 
-Write-Host "🚀 Launching Hospital Guard Platform..." -ForegroundColor Cyan
+Write-Host "🚀 Launching MitoCore-AI..." -ForegroundColor Cyan
 
 # 1. Dependency Check (Auto-Healing)
 if ((-not (Test-Path "ui/node_modules")) -or (-not (Test-Path "venv"))) {
@@ -17,4 +17,4 @@ Write-Host "[+] Backend Nucleus Online (Port 8000)" -ForegroundColor Green
 Start-Process powershell -ArgumentList "-NoExit", "-Command", "cd ui; npm run dev" -WindowStyle Normal
 Write-Host "[+] Premium Bio-Interface Online (Vite Dev Server)" -ForegroundColor Green
 
-Write-Host "`n✨ System Fully Synchronized. Happy Diagnosing, Alex." -ForegroundColor White
+Write-Host "`n✨ Ready. Open http://localhost:5173 in your browser." -ForegroundColor White

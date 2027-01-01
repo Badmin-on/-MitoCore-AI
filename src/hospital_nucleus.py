@@ -1,26 +1,40 @@
-import asyncio
 import json
-import time
 import logging
+import time
+
+import requests
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
-from pydantic import BaseModel
-import requests
+from fastapi.responses import StreamingResponse
+from pydantic import BaseModel, Field
+
 from profiler import HardwareProfiler
+
+OLLAMA = "http://localhost:11434"
+# The first call loads a model into memory, which can take minutes on a slow disk.
+TIMEOUT = 300
 
 # @service[MitoCoreNucleus] layer:BACKEND
 app = FastAPI(title="MitoCore-AI: Organic Intelligence Engine")
 
-# Enable CORS for frontend
+# Only the local interface may call this server.
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
+    allow_origin_regex=r"http://(localhost|127\.0\.0\.1):\d+",
     allow_methods=["*"],
     allow_headers=["*"],
 )
 
+
+class Turn(BaseModel):
+    role: str
+    content: str
+
+
 class Query(BaseModel):
-    text: str
+    text: str = Field(min_length=1, max_length=8000)
+    history: list[Turn] = []
+
 
 class SystemState:
     def __init__(self):
@@ -28,62 +42,106 @@ class SystemState:
         self.active_models = HardwareProfiler.get_optimal_models(self.profile["tier"])
         self.is_custom = False
 
+
 state = SystemState()
 
+
+class CellError(Exception):
+    pass
+
+
+# @fn[installed_models]
+# @returns: list of names, or None when Ollama is not running
+def installed_models():
+    try:
+        return [m["name"] for m in requests.get(f"{OLLAMA}/api/tags", timeout=3).json()["models"]]
+    except (requests.RequestException, ValueError, KeyError):
+        return None
+
+
 # @fn[ollama_call]
-async def ollama_call(model, prompt):
+def ollama_call(model, prompt):
     try:
         response = requests.post(
-            "http://localhost:11434/api/generate",
+            f"{OLLAMA}/api/generate",
             json={"model": model, "prompt": prompt, "stream": False},
-            timeout=30
+            timeout=TIMEOUT,
         )
-        return response.json().get("response", "No response content.")
-    except Exception as e:
-        return f"Error connecting to {model}: {str(e)}"
+    except requests.Timeout:
+        raise CellError(f"{model} did not answer within {TIMEOUT} seconds.")
+    except requests.RequestException:
+        raise CellError("Ollama is not running. Start it, then try again.")
+    if response.status_code == 404:
+        raise CellError(f"{model} is not installed. Run: ollama pull {model}")
+    try:
+        answer = response.json().get("response", "").strip()
+    except ValueError:
+        answer = ""
+    if not response.ok or not answer:
+        raise CellError(f"{model} gave no answer (status {response.status_code}).")
+    return answer
+
+
+# @fn[run_cells]
+# @returns: yields one event per finished cell. Each cell really sees the work of the cells before it.
+def run_cells(text, history=()):
+    models = state.active_models
+    recent = "\n".join(f"{t.role}: {t.content[:1000]}" for t in list(history)[-6:])
+    context = f"Earlier conversation:\n{recent}\n\n" if recent else ""
+    same = "Answer in the language of the question."
+
+    matrix = ollama_call(models["Matrix"], f"{context}Question: {text}\n\nRestate what is being asked, then draft an answer. {same}")
+    yield {"cell": "Matrix", "model": models["Matrix"], "text": matrix}
+
+    synth = ollama_call(models["Synth"], f"Question: {text}\n\nDraft answer:\n{matrix}\n\nList factual or logical mistakes in the draft, and what is missing. If it is right, say so briefly.")
+    yield {"cell": "Synth", "model": models["Synth"], "text": synth}
+
+    cortex = ollama_call(models["Cortex"], f"{context}Question: {text}\n\nDraft answer:\n{matrix}\n\nReview of the draft:\n{synth}\n\nWrite only the final answer, corrected with the review. {same}")
+    yield {"cell": "Cortex", "model": models["Cortex"], "text": cortex}
+
 
 @app.get("/status")
-async def get_status():
+def get_status():
+    installed = installed_models()
+    wanted = [state.active_models[c] for c in ("Matrix", "Synth", "Cortex")]
     return {
         "profile": state.profile,
         "models": state.active_models,
-        "is_custom": state.is_custom
+        "is_custom": state.is_custom,
+        "ollama": installed is not None,
+        "missing": [] if installed is None else [m for m in wanted if m not in installed and f"{m}:latest" not in installed],
     }
 
+
 @app.post("/config/models")
-async def update_models(new_models: dict):
+def update_models(new_models: dict[str, str]):
+    unknown = [c for c in new_models if c not in state.active_models]
+    if unknown or not all(m.strip() for m in new_models.values()):
+        raise HTTPException(400, "Unknown cell or empty model name")
     state.active_models.update(new_models)
     state.is_custom = True
     return {"status": "success", "active_models": state.active_models}
 
-@app.post("/diagnose")
-async def diagnose(query: Query):
-    start_time = time.time()
-    models = state.active_models
-    
-    # 1. Translator Input (Exaone)
-    t_prompt = f"환자의 다음 설명을 전문적인 의료 용어와 정확한 문맥으로 정제하라: {query.text}"
-    refined_text = await ollama_call(models.get("Matrix", "exaone3.5:2.4b"), t_prompt)
-    
-    # 2. Logic Verification (Phi-3.5)
-    l_prompt = f"다음 의료 정제 텍스트에서 논리적 오류나 위험 요소를 검토하라: {refined_text}"
-    logic_report = await ollama_call(models.get("Synth", "phi3.5:latest"), l_prompt)
-    
-    # 3. Nucleus Synthesis (Llama-3.2)
-    n_prompt = f"의료 정제 텍스트 {refined_text}와 논리 검토 {logic_report}를 바탕으로 최종 조언을 작성하라."
-    final_advisory = await ollama_call(models.get("Cortex", "llama3.2:1b"), n_prompt)
-    
-    latency = round(time.time() - start_time, 2)
-    
-    return {
-        "result": final_advisory,
-        "metadata": {
-            "latency": f"{latency}s",
-            "tier": state.profile["tier"],
-            "models_used": models
-        }
-    }
+
+# One JSON object per line, sent as soon as each cell finishes.
+@app.post("/chat")
+def chat(query: Query):
+    def events():
+        start = time.time()
+        try:
+            for event in run_cells(query.text, query.history):
+                yield json.dumps({**event, "seconds": round(time.time() - start, 1)}) + "\n"
+            yield json.dumps({"done": True, "seconds": round(time.time() - start, 1), "tier": state.profile["tier"]}) + "\n"
+        except CellError as e:
+            yield json.dumps({"error": str(e)}) + "\n"
+        except Exception:
+            logging.exception("Chat failed")
+            yield json.dumps({"error": "Something went wrong in the backend. See its window for details."}) + "\n"
+
+    return StreamingResponse(events(), media_type="application/x-ndjson")
+
 
 if __name__ == "__main__":
     import uvicorn
-    uvicorn.run(app, host="0.0.0.0", port=8000)
+
+    uvicorn.run(app, host="127.0.0.1", port=8000)

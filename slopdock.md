@@ -9,7 +9,7 @@ https://github.com/Badmin-on/-MitoCore-AI
 
 ### State
 
-화면만 있음 / UI only
+일부만 작동 / Partly works
 
 ### Next step
 

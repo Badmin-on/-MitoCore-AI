@@ -108,7 +108,7 @@ def run_cells(text, history=()):
     matrix = ollama_call(models["Matrix"], f"{context}Question: {text}\n\nRestate what is being asked, then draft an answer. {same}")
     yield {"cell": "Matrix", "model": models["Matrix"], "text": matrix}
 
-    synth = ollama_call(models["Synth"], f"Question: {text}\n\nDraft answer:\n{matrix[:3000]}\n\nFirst answer the question yourself, step by step. Then compare your answer with the draft. Name only mistakes you are sure of, and anything important that is missing. If the draft is right, say so briefly.")
+    synth = ollama_call(models["Synth"], f"Question: {text}\n\nDraft answer:\n{matrix[:3000]}\n\nFirst answer the question yourself, step by step. Then compare your answer with the draft. Name only mistakes you are sure of, and anything important that is missing. If the draft is right, say so briefly. {same}")
     yield {"cell": "Synth", "model": models["Synth"], "text": synth}
 
     cortex = ollama_call(models["Cortex"], f"{context}Question: {text}\n\nDraft answer:\n{matrix[:3000]}\n\nReview of the draft:\n{synth[:2000]}\n\nThe draft and the review can both be wrong. Where they disagree, work it out again. Write only the final answer, without mentioning the draft or the review. {same}")

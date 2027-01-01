@@ -80,7 +80,9 @@ MitoCore-AI is based on original research conducted within the Antigravity Hub e
 ---
 
 ## 📊 Benchmarks
-There are no verified figures yet. Earlier numbers were removed because their raw results were not published. The figures in the research paper have the same limit.
+There are no verified figures that show a gain yet. Earlier numbers were removed because their raw results were not published. The figures in the research paper have the same limit.
+
+**First result, 2027-01-01:** on a laptop with an 8 GB RTX 4070, the three cells together were no more accurate than `gemma3:4b` alone on arithmetic questions, and took more than three times as long. Whether cooperating small models can beat one model is still an open question here.
 
 To measure it on your own computer, start Ollama and run:
 ```powershell

@@ -21,12 +21,12 @@ def questions(n):
         kind = rng.randrange(3)
         english = [
             (f"A shop gets {b} boxes with {a} apples each. Half of the boxes are sold. From the rest, {c} apples go bad and are thrown away. Then {d} more boxes of the same size arrive. How many apples are in the shop?", a * b // 2 - c + a * d),
-            (f"Mina has {a * b} coins. She gives {d} coins to each of her {b} friends, then splits what is left equally among those friends. One friend then loses {d} coins and finds {c}. How many coins does that friend have?", a - d + c),
+            (f"Mina has {a * b} coins. Her {b} friends have none. She gives each friend {d} coins, then splits all the coins she has left equally among the same friends. One friend then loses {d} coins and finds {c}. How many coins does that friend have now, counting both gifts?", a - d + c),
             (f"A train travels {a} km each hour for {b} hours, turns around and goes back {c} km, then goes forward again at double the first speed for {d} hours. How many km is it from the start?", a * b - c + 2 * a * d),
         ]
         korean = [
             (f"가게에 사과가 {a}개씩 든 상자가 {b}개 들어왔습니다. 상자의 절반을 팔았습니다. 남은 사과 중 {c}개가 상해서 버렸습니다. 그 뒤 같은 크기의 상자가 {d}개 더 들어왔습니다. 지금 가게에 있는 사과는 몇 개입니까?", a * b // 2 - c + a * d),
-            (f"미나는 동전 {a * b}개가 있습니다. 친구 {b}명에게 {d}개씩 준 뒤, 남은 동전을 그 친구들에게 똑같이 나눠 주었습니다. 그중 한 명이 동전 {d}개를 잃어버리고 {c}개를 주웠습니다. 그 친구가 가진 동전은 몇 개입니까?", a - d + c),
+            (f"미나는 동전 {a * b}개가 있고, 친구 {b}명은 동전이 없습니다. 미나가 친구마다 {d}개씩 준 뒤, 남은 동전을 그 친구들에게 똑같이 나눠 주었습니다. 그중 한 명이 동전 {d}개를 잃어버리고 {c}개를 주웠습니다. 두 번 받은 것을 모두 합쳐, 그 친구가 지금 가진 동전은 몇 개입니까?", a - d + c),
             (f"기차가 한 시간에 {a}km씩 {b}시간을 달린 뒤, 방향을 돌려 {c}km를 되돌아갔습니다. 다시 앞으로 처음 속도의 두 배로 {d}시간을 달렸습니다. 출발한 곳에서 몇 km 떨어져 있습니까?", a * b - c + 2 * a * d),
         ]
         yield (korean if i % 2 else english)[kind]

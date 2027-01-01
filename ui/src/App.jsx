@@ -15,7 +15,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import axios from 'axios';
 import './index.css';
 
-const API = 'http://localhost:8000';
+const API = 'http://127.0.0.1:8000';
 const CELLS = ['Matrix', 'Synth', 'Cortex'];
 
 // @service[MitoCoreConversationalUI] layer:FRONTEND

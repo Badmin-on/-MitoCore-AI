@@ -23,7 +23,7 @@ While initially applied to the medical domain, MitoCore-AI is a generalized tech
 ## 🔬 The Technology: Intelligence Density
 MitoCore-AI addresses the "VRAM Wall" by treating model serving as a biological signaling process:
 - **Matrix (Linguistic Hub):** Handles context and linguistic nuance (e.g., Gemma 3 4B).
-- **Synth (Logic Core):** Enforces analytical reasoning and safety (e.g., Phi-3.5 3.8B).
+- **Synth (Logic Core):** Enforces analytical reasoning and safety (e.g., Gemma 3 4B).
 - **Cortex (Executive Nucleus):** Synthesizes multi-agent signals into strategic outputs (e.g., Gemma 3 4B).
 - **Echo (State Memory):** Planned. It will manage long-term context using the **Feedback Memory** protocol.
 

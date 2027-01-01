@@ -50,6 +50,7 @@ class HardwareProfiler:
     @staticmethod
     def get_optimal_models(tier):
         # exaone3.5:2.4b is left out: it fails when Ollama runs with OLLAMA_KV_CACHE_TYPE=q8_0.
+        # On 8 GB, one model for all three cells stays loaded. Three different ones kept pushing each other out.
         suites = {
             "Ultra": {
                 "Matrix": "exaone3.5:7.8b",
@@ -59,7 +60,7 @@ class HardwareProfiler:
             },
             "Edge": {
                 "Matrix": "gemma3:4b",
-                "Synth": "phi3.5:latest",
+                "Synth": "gemma3:4b",
                 "Cortex": "gemma3:4b",
                 "Echo": "qwen2.5:1.5b"
             },

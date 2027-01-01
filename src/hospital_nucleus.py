@@ -11,9 +11,12 @@ from pydantic import BaseModel, Field
 
 from profiler import HardwareProfiler
 
-OLLAMA = "http://localhost:11434"
+# Not "localhost": Windows tries IPv6 first there, which adds about 2 seconds to every call.
+OLLAMA = "http://127.0.0.1:11434"
 # The first call loads a model into memory, which can take minutes on a slow disk.
 TIMEOUT = 300
+# A small model can run on without end, so each answer and each prompt has a limit.
+LIMITS = {"num_ctx": 8192, "num_predict": 1200}
 
 # @service[MitoCoreNucleus] layer:BACKEND
 app = FastAPI(title="MitoCore-AI: Organic Intelligence Engine")
@@ -33,7 +36,7 @@ class Turn(BaseModel):
 
 
 class Query(BaseModel):
-    text: str = Field(min_length=1, max_length=8000)
+    text: str = Field(min_length=1, max_length=4000)
     history: list[Turn] = []
 
 
@@ -65,7 +68,7 @@ def ollama_call(model, prompt):
     try:
         response = requests.post(
             f"{OLLAMA}/api/generate",
-            json={"model": model, "prompt": prompt, "stream": False},
+            json={"model": model, "prompt": prompt, "stream": False, "options": LIMITS},
             timeout=TIMEOUT,
         )
     except requests.Timeout:
@@ -80,7 +83,7 @@ def ollama_call(model, prompt):
         body = {}
     answer = body.get("response", "").strip()
     if not response.ok or not answer:
-        reason = str(body.get("error") or f"status {response.status_code}")[:300]
+        reason = str(body.get("error") or f"status {response.status_code}").strip().splitlines()[-1][:300].rstrip(".")
         # Ollama's memory saving setting does not fit every model, and only Ollama's own settings can change it.
         hint = " This model does not fit the OLLAMA_KV_CACHE_TYPE setting on this computer. Choose another model in Engine Settings." if "cache type" in reason.lower() else ""
         raise CellError(f"{model} gave no answer: {reason}.{hint}")
@@ -98,17 +101,17 @@ def language_rule(text):
 # @returns: yields one event per finished cell. Each cell really sees the work of the cells before it.
 def run_cells(text, history=()):
     models = state.active_models
-    recent = "\n".join(f"{t.role}: {t.content[:1000]}" for t in list(history)[-6:])
+    recent = "\n".join(f"{t.role}: {t.content[:600]}" for t in list(history)[-6:])
     context = f"Earlier conversation:\n{recent}\n\n" if recent else ""
     same = language_rule(text)
 
     matrix = ollama_call(models["Matrix"], f"{context}Question: {text}\n\nRestate what is being asked, then draft an answer. {same}")
     yield {"cell": "Matrix", "model": models["Matrix"], "text": matrix}
 
-    synth = ollama_call(models["Synth"], f"Question: {text}\n\nDraft answer:\n{matrix}\n\nFirst answer the question yourself, step by step. Then compare your answer with the draft. Name only mistakes you are sure of, and anything important that is missing. If the draft is right, say so briefly.")
+    synth = ollama_call(models["Synth"], f"Question: {text}\n\nDraft answer:\n{matrix[:3000]}\n\nFirst answer the question yourself, step by step. Then compare your answer with the draft. Name only mistakes you are sure of, and anything important that is missing. If the draft is right, say so briefly.")
     yield {"cell": "Synth", "model": models["Synth"], "text": synth}
 
-    cortex = ollama_call(models["Cortex"], f"{context}Question: {text}\n\nDraft answer:\n{matrix}\n\nReview of the draft:\n{synth}\n\nThe draft and the review can both be wrong. Where they disagree, work it out again. Write only the final answer, without mentioning the draft or the review. {same}")
+    cortex = ollama_call(models["Cortex"], f"{context}Question: {text}\n\nDraft answer:\n{matrix[:3000]}\n\nReview of the draft:\n{synth[:2000]}\n\nThe draft and the review can both be wrong. Where they disagree, work it out again. Write only the final answer, without mentioning the draft or the review. {same}")
     yield {"cell": "Cortex", "model": models["Cortex"], "text": cortex}
 
 

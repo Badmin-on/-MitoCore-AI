@@ -1,4 +1,4 @@
-# setup_hospital.ps1
+﻿# setup_hospital.ps1
 # One-Click Installer for Organic Hospital AI Platform
 # Optimized for 8GB RAM Environment
 

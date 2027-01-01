@@ -1,4 +1,4 @@
-# start_hospital.ps1
+﻿# start_hospital.ps1
 # Unified Entry Point for Organic Hospital AI Hub
 
 Write-Host "🚀 Launching MitoCore-AI..." -ForegroundColor Cyan

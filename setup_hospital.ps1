@@ -52,11 +52,10 @@ Write-Host "[+] Preparing vLLM-Inspired Orchestration Layer..." -ForegroundColor
 
 # 5. UI Initialization (Vite + React)
 Write-Host "[+] Initializing Premium Medical UI..." -ForegroundColor Yellow
-if (-not (Test-Path "ui/node_modules")) {
-    Set-Location ui
-    npm install
-    Set-Location ..
-}
+# Runs every time, so an update also brings its new packages
+Set-Location ui
+npm install
+Set-Location ..
 
 Write-Host "✅ Setup Complete. Launching Organic Hospital Hub..." -ForegroundColor Green
 Write-Host "Run './start_hospital.ps1' to begin operation."

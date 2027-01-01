@@ -22,9 +22,9 @@ While initially applied to the medical domain, MitoCore-AI is a generalized tech
 
 ## 🔬 The Technology: Intelligence Density
 MitoCore-AI addresses the "VRAM Wall" by treating model serving as a biological signaling process:
-- **Matrix (Linguistic Hub):** Handles context and linguistic nuance (e.g., EXAONE-3.5 2.4B).
+- **Matrix (Linguistic Hub):** Handles context and linguistic nuance (e.g., Gemma 3 4B).
 - **Synth (Logic Core):** Enforces analytical reasoning and safety (e.g., Phi-3.5 3.8B).
-- **Cortex (Executive Nucleus):** Synthesizes multi-agent signals into strategic outputs (e.g., Llama-3.2 1B).
+- **Cortex (Executive Nucleus):** Synthesizes multi-agent signals into strategic outputs (e.g., Gemma 3 4B).
 - **Echo (State Memory):** Planned. It will manage long-term context using the **Feedback Memory** protocol.
 
 ---
@@ -51,7 +51,7 @@ MitoCore-AI runs entirely on your own computer.
 
 ### 1. Requirements
 - **OS:** Windows for the scripts below. The Python and web code also run on Linux and macOS.
-- **Tools:** Python 3.9+ and Node.js 18+
+- **Tools:** Python 3.9+ and Node.js 22.12+ (or 20.19+)
 - **Hardware:** 8GB VRAM (NVIDIA RTX 3060/4060 class or better)
 - **Software:** [Ollama](https://ollama.com) installed and running.
 
@@ -97,6 +97,7 @@ MitoCore-AI is released under the **MIT License**. This means the code, architec
 ### Model Weight Licenses
 The models orchestrated by MitoCore-AI typically follow their respective open-weight licenses:
 - **EXAONE-3.5:** [EXAONE AI Model License Agreement](https://github.com/LG-AI-Research/EXAONE-3.5) (Research/NC)
+- **Gemma 3:** [Gemma Terms of Use](https://ai.google.dev/gemma/terms)
 - **Phi-3.5:** [MIT License](https://huggingface.co/microsoft/Phi-3-mini-4k-instruct/blob/main/LICENSE) (Permissive)
 - **Llama-3.2:** [Llama 3.2 Community License](https://llama.meta.com/llama3/license/) (Permissive)
 - **Qwen-2.5:** [Apache 2.0](https://github.com/QwenLM/Qwen2.5) (Permissive)

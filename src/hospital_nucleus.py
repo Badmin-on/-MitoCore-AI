@@ -1,5 +1,6 @@
 import json
 import logging
+import re
 import time
 
 import requests
@@ -74,12 +75,23 @@ def ollama_call(model, prompt):
     if response.status_code == 404:
         raise CellError(f"{model} is not installed. Run: ollama pull {model}")
     try:
-        answer = response.json().get("response", "").strip()
+        body = response.json()
     except ValueError:
-        answer = ""
+        body = {}
+    answer = body.get("response", "").strip()
     if not response.ok or not answer:
-        raise CellError(f"{model} gave no answer (status {response.status_code}).")
+        reason = str(body.get("error") or f"status {response.status_code}")[:300]
+        # Ollama's memory saving setting does not fit every model, and only Ollama's own settings can change it.
+        hint = " This model does not fit the OLLAMA_KV_CACHE_TYPE setting on this computer. Choose another model in Engine Settings." if "cache type" in reason.lower() else ""
+        raise CellError(f"{model} gave no answer: {reason}.{hint}")
     return answer
+
+
+# Small models often drift to English unless the language is named.
+def language_rule(text):
+    if re.search(r"[가-힣]", text):
+        return "Answer in Korean. 반드시 한국어로 답하세요."
+    return "Answer in the language of the question."
 
 
 # @fn[run_cells]
@@ -88,15 +100,15 @@ def run_cells(text, history=()):
     models = state.active_models
     recent = "\n".join(f"{t.role}: {t.content[:1000]}" for t in list(history)[-6:])
     context = f"Earlier conversation:\n{recent}\n\n" if recent else ""
-    same = "Answer in the language of the question."
+    same = language_rule(text)
 
     matrix = ollama_call(models["Matrix"], f"{context}Question: {text}\n\nRestate what is being asked, then draft an answer. {same}")
     yield {"cell": "Matrix", "model": models["Matrix"], "text": matrix}
 
-    synth = ollama_call(models["Synth"], f"Question: {text}\n\nDraft answer:\n{matrix}\n\nList factual or logical mistakes in the draft, and what is missing. If it is right, say so briefly.")
+    synth = ollama_call(models["Synth"], f"Question: {text}\n\nDraft answer:\n{matrix}\n\nFirst answer the question yourself, step by step. Then compare your answer with the draft. Name only mistakes you are sure of, and anything important that is missing. If the draft is right, say so briefly.")
     yield {"cell": "Synth", "model": models["Synth"], "text": synth}
 
-    cortex = ollama_call(models["Cortex"], f"{context}Question: {text}\n\nDraft answer:\n{matrix}\n\nReview of the draft:\n{synth}\n\nWrite only the final answer, corrected with the review. {same}")
+    cortex = ollama_call(models["Cortex"], f"{context}Question: {text}\n\nDraft answer:\n{matrix}\n\nReview of the draft:\n{synth}\n\nThe draft and the review can both be wrong. Where they disagree, work it out again. Write only the final answer, without mentioning the draft or the review. {same}")
     yield {"cell": "Cortex", "model": models["Cortex"], "text": cortex}
 
 

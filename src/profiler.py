@@ -49,6 +49,7 @@ class HardwareProfiler:
     # @returns: dict (matrix, synth, cortex, echo)
     @staticmethod
     def get_optimal_models(tier):
+        # exaone3.5:2.4b is left out: it fails when Ollama runs with OLLAMA_KV_CACHE_TYPE=q8_0.
         suites = {
             "Ultra": {
                 "Matrix": "exaone3.5:7.8b",
@@ -57,15 +58,15 @@ class HardwareProfiler:
                 "Echo": "qwen2.5:7b"
             },
             "Edge": {
-                "Matrix": "exaone3.5:2.4b",
+                "Matrix": "gemma3:4b",
                 "Synth": "phi3.5:latest",
-                "Cortex": "llama3.2:3b",
+                "Cortex": "gemma3:4b",
                 "Echo": "qwen2.5:1.5b"
             },
             "Survivor": {
-                "Matrix": "exaone3.5:2.4b",
+                "Matrix": "llama3.2:3b",
                 "Synth": "phi3.5:latest",
-                "Cortex": "llama3.2:1b",
+                "Cortex": "llama3.2:3b",
                 "Echo": "qwen2.5:1.5b"
             }
         }
@@ -77,6 +78,6 @@ if __name__ == "__main__":
         # One model name per line, for the setup script.
         # Echo is planned but not used yet, so its model is not downloaded.
         models = HardwareProfiler.get_optimal_models(profile["tier"])
-        print("\n".join(m for cell, m in models.items() if cell != "Echo"))
+        print("\n".join(dict.fromkeys(m for cell, m in models.items() if cell != "Echo")))
     else:
         print(json.dumps(profile, indent=2))

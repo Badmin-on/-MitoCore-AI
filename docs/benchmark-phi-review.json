@@ -1,0 +1,666 @@
+{
+  "hardware": {
+    "cpu_cores": 32,
+    "total_ram_gb": 31.73,
+    "gpu_name": "NVIDIA GeForce RTX 4070 Laptop GPU",
+    "vram_total_gb": 8.0,
+    "vram_free_gb": 2.28,
+    "tier": "Edge"
+  },
+  "models": {
+    "Matrix": "gemma3:4b",
+    "Synth": "phi3.5:latest",
+    "Cortex": "gemma3:4b",
+    "Echo": "qwen2.5:1.5b"
+  },
+  "questions": 30,
+  "results": {
+    "gemma3:4b": {
+      "right": 11,
+      "failed": 0,
+      "seconds_per_question": 4.8
+    },
+    "phi3.5:latest": {
+      "right": 5,
+      "failed": 0,
+      "seconds_per_question": 8.0
+    },
+    "three cells together": {
+      "right": 12,
+      "failed": 1,
+      "seconds_per_question": 44.4
+    }
+  },
+  "answers": [
+    {
+      "by": "gemma3:4b",
+      "question": "A shop gets 16 boxes with 64 apples each. Half of the boxes are sold. From the rest, 65 apples go bad and are thrown away. Then 8 more boxes of the same size arrive. How many apples are in the shop?",
+      "expected": 959,
+      "answer": "Here's the step-by-step solution:\n\n1. **Initial number of boxes:** The shop starts with 16 boxes.\n2. **Boxes sold:** Half of the boxes are sold, so 16 / 2 = 8 boxes are sold.\n3. **Boxes remaining:** The number of boxes remaining is 16 - 8 = 8 boxes.\n4. **Apples in remaining boxes:** Each box has 64 apples, so there are 8 * 64 = 512 apples.\n5. **Apples going bad:** 65 apples go bad and are thrown away.\n6. **Apples remaining after spoilage:** The number of apples remaining is 512 - 65 = 447 apples.\n7. **New boxes arrive:** 8 more boxes arrive, each with 64 apples.\n8. **Total apples from new boxes:** The new boxes contain 8 * 64 = 512 apples.\n9. **Total apples in the shop:** The total number of apples in the shop is now 447 + 512 = 959 apples.\n\n959",
+      "right": true
+    },
+    {
+      "by": "gemma3:4b",
+      "question": "미나는 동전 1216개가 있습니다. 친구 38명에게 3개씩 준 뒤, 남은 동전을 그 친구들에게 똑같이 나눠 주었습니다. 그중 한 명이 동전 3개를 잃어버리고 83개를 주웠습니다. 그 친구가 가진 동전은 몇 개입니까?",
+      "expected": 112,
+      "answer": "Here's how to solve the problem step-by-step:\n\n1. **Initial distribution:** Mina gives 38 * 3 = 114 coins to her friends.\n\n2. **Remaining coins:** She started with 1216 coins and gave away 114, leaving her with 1216 - 114 = 1102 coins.\n\n3. **Dividing the remainder:** Mina divides the remaining coins among her 38 friends: 1102 / 38 = 29 with a remainder of 0. This means all the remaining coins were distributed equally.\n\n4. **Lost and found:** One friend lost 3 coins and then found 83 coins. So this friend has -3 + 83 = 80 coins.\n\nAnswer: 80",
+      "right": false
+    },
+    {
+      "by": "gemma3:4b",
+      "question": "A shop gets 12 boxes with 97 apples each. Half of the boxes are sold. From the rest, 79 apples go bad and are thrown away. Then 4 more boxes of the same size arrive. How many apples are in the shop?",
+      "expected": 891,
+      "answer": "Here's how to solve the problem step-by-step:\n\n1. **Initial number of apples:** The shop starts with 12 boxes * 97 apples/box = 1164 apples.\n\n2. **Boxes sold:** Half of the boxes are sold, so 12 boxes / 2 = 6 boxes are sold.\n\n3. **Boxes remaining:** The number of boxes remaining is 12 boxes - 6 boxes = 6 boxes.\n\n4. **Apples remaining after sales:** The number of apples remaining is 6 boxes * 97 apples/box = 582 apples.\n\n5. **Apples going bad:** 79 apples go bad, so the number of apples left is 582 - 79 = 503 apples.\n\n6. **New boxes arrive:** 4 more boxes arrive, each with 97 apples, so 4 boxes * 97 apples/box = 388 apples.\n\n7. **Total apples:** The total number of apples in the shop is 503 + 388 = 891 apples.\n\n891",
+      "right": true
+    },
+    {
+      "by": "gemma3:4b",
+      "question": "가게에 사과가 34개씩 든 상자가 24개 들어왔습니다. 상자의 절반을 팔았습니다. 남은 사과 중 68개가 상해서 버렸습니다. 그 뒤 같은 크기의 상자가 3개 더 들어왔습니다. 지금 가게에 있는 사과는 몇 개입니까?",
+      "expected": 442,
+      "answer": "Here's how to solve the problem step-by-step:\n\n1. **Initial number of boxes:** The store received 24 boxes of apples.\n\n2. **Apples in initial boxes:** Each box contained 34 apples, so there were 24 boxes * 34 apples/box = 816 apples.\n\n3. **Boxes sold:** Half of the boxes were sold, so 24 boxes / 2 = 12 boxes were sold.\n\n4. **Apples sold:** 12 boxes * 34 apples/box = 408 apples were sold.\n\n5. **Apples remaining after sales:** The remaining apples were 816 apples - 408 apples = 408 apples.\n\n6. **Apples discarded:** 68 apples were discarded, so 408 apples - 68 apples = 340 apples.\n\n7. **New boxes:** 3 more boxes of apples arrived, so there are now 3 boxes * 34 apples/box = 102 apples.\n\n8. **Total apples:** The total number of apples is 340 apples + 102 apples = 442 apples.\n\nAnswer: 442",
+      "right": true
+    },
+    {
+      "by": "gemma3:4b",
+      "question": "A train travels 34 km each hour for 28 hours, turns around and goes back 69 km, then goes forward again at double the first speed for 3 hours. How many km is it from the start?",
+      "expected": 1087,
+      "answer": "Here's the breakdown of the train's journey:\n\n**Step 1: Initial Journey**\n* Speed: 34 km/hour\n* Time: 28 hours\n* Distance traveled: 34 km/hour * 28 hours = 952 km\n\n**Step 2: Return Journey**\n* Speed: 34 km/hour (same as before)\n* Distance: 69 km\n* Time: 69 km / 34 km/hour = 2.0588 hours (approximately)\n\n**Step 3: Second Journey**\n* Speed: 2 * 34 km/hour = 68 km/hour\n* Time: 3 hours\n* Distance: 68 km/hour * 3 hours = 204 km\n\n**Step 4: Total Distance**\n* Total Distance = Initial Distance + Return Distance + Second Journey Distance\n* Total Distance = 952 km + 69 km + 204 km = 1225 km\n\nTherefore, the train is 1225 km from the start.\n\n1225",
+      "right": false
+    },
+    {
+      "by": "gemma3:4b",
+      "question": "기차가 한 시간에 38km씩 18시간을 달린 뒤, 방향을 돌려 89km를 되돌아갔습니다. 다시 앞으로 처음 속도의 두 배로 3시간을 달렸습니다. 출발한 곳에서 몇 km 떨어져 있습니까?",
+      "expected": 823,
+      "answer": "Here's how to solve the problem step-by-step:\n\n1. **First Leg:**\n   * Distance: 38 km\n   * Time: 18 hours\n   * Speed: 38 km / 18 hours = 2.11 km/hour (approximately)\n\n2. **Return Leg:**\n   * Distance: 89 km\n   * Speed: Double the initial speed = 2 * 2.11 km/hour = 4.22 km/hour (approximately)\n   * Time: 89 km / 4.22 km/hour = 21.23 hours (approximately)\n\n3. **Second Leg (Forward):**\n   * Distance: 3 * (2 * 38 km/hour) = 3 * 76 km = 228 km\n   * Speed: 76 km/hour\n\n4. **Total Distance:**\n   * First leg: 38 km\n   * Return leg: 89 km\n   * Second leg: 228 km\n   * Total: 38 + 89 + 228 = 355 km\n\nTherefore, the distance from the starting point is 355.\n\n355",
+      "right": false
+    },
+    {
+      "by": "gemma3:4b",
+      "question": "A shop gets 24 boxes with 97 apples each. Half of the boxes are sold. From the rest, 21 apples go bad and are thrown away. Then 4 more boxes of the same size arrive. How many apples are in the shop?",
+      "expected": 1531,
+      "answer": "Here's how to solve this problem step-by-step:\n\n1. **Initial number of apples:** The shop starts with 24 boxes * 97 apples/box = 2328 apples.\n\n2. **Boxes sold:** Half of the boxes are sold, which is 24 boxes / 2 = 12 boxes.\n\n3. **Remaining boxes:** The number of boxes remaining is 24 boxes - 12 boxes = 12 boxes.\n\n4. **Apples remaining after sales:** The number of apples remaining is 12 boxes * 97 apples/box = 1164 apples.\n\n5. **Apples going bad:** 21 apples go bad, so we subtract that from the remaining apples: 1164 apples - 21 apples = 1143 apples.\n\n6. **New boxes arrive:** 4 more boxes arrive, each with 97 apples, so 4 boxes * 97 apples/box = 388 apples.\n\n7. **Total apples:** The total number of apples in the shop is 1143 apples + 388 apples = 1531 apples.\n\n1531",
+      "right": true
+    },
+    {
+      "by": "gemma3:4b",
+      "question": "미나는 동전 3572개가 있습니다. 친구 38명에게 5개씩 준 뒤, 남은 동전을 그 친구들에게 똑같이 나눠 주었습니다. 그중 한 명이 동전 5개를 잃어버리고 32개를 주웠습니다. 그 친구가 가진 동전은 몇 개입니까?",
+      "expected": 121,
+      "answer": "Here's how to solve the problem step-by-step:\n\n1. **Coins given to friends:** Mina gave away 38 friends * 5 coins/friend = 190 coins.\n\n2. **Coins remaining:** Mina started with 3572 coins and gave away 190, leaving 3572 - 190 = 3382 coins.\n\n3. **Coins divided equally:** The remaining coins were divided among the 38 friends, so each friend received 3382 / 38 = 89 coins.\n\n4. **Coins after losing one:** The one friend lost 5 coins but found 32, so they have 89 - 5 + 32 = 116 coins.\n\nAnswer: 116",
+      "right": false
+    },
+    {
+      "by": "gemma3:4b",
+      "question": "Mina has 1148 coins. She gives 7 coins to each of her 28 friends, then splits what is left equally among those friends. One friend then loses 7 coins and finds 30. How many coins does that friend have?",
+      "expected": 64,
+      "answer": "Here's how to solve the problem step-by-step:\n\n1. **Coins given to friends:** Mina gives 7 coins to each of her 28 friends, so she gives away 7 * 28 = 196 coins.\n\n2. **Coins remaining:** She started with 1148 coins and gave away 196, leaving her with 1148 - 196 = 952 coins.\n\n3. **Coins split equally:** She splits the remaining 952 coins equally among her 28 friends.  So each friend receives 952 / 28 = 34 coins.\n\n4. **Friend's initial coins:** One friend initially received 34 coins.\n\n5. **Friend's coins after losing and finding:** The friend loses 7 coins and finds 30, so they have 34 - 7 + 30 = 57 coins.\n\nAnswer:\n57",
+      "right": false
+    },
+    {
+      "by": "gemma3:4b",
+      "question": "기차가 한 시간에 94km씩 38시간을 달린 뒤, 방향을 돌려 38km를 되돌아갔습니다. 다시 앞으로 처음 속도의 두 배로 3시간을 달렸습니다. 출발한 곳에서 몇 km 떨어져 있습니까?",
+      "expected": 4098,
+      "answer": "Here's how to solve the problem step-by-step:\n\n1. **Initial Journey:**\n   * Speed: 94 km/hour\n   * Time: 38 hours\n   * Distance covered: 94 km/hour * 38 hours = 3572 km\n\n2. **Return Journey:**\n   * Distance: 38 km\n   * Direction: Backwards (reducing distance)\n\n3. **Second Journey:**\n   * Speed: 94 km/hour * 2 = 188 km/hour\n   * Time: 3 hours\n   * Distance covered: 188 km/hour * 3 hours = 564 km\n\n4. **Total Distance:**\n   * Initial distance + return distance + second journey distance\n   * 3572 km + 38 km + 564 km = 4174 km\n\n5. **Final Distance:** The train is 4174 km from the starting point.\n\nAnswer: 4174",
+      "right": false
+    },
+    {
+      "by": "gemma3:4b",
+      "question": "A shop gets 32 boxes with 96 apples each. Half of the boxes are sold. From the rest, 39 apples go bad and are thrown away. Then 5 more boxes of the same size arrive. How many apples are in the shop?",
+      "expected": 1977,
+      "answer": "Here's the step-by-step solution:\n\n1. **Initial number of apples:** The shop starts with 32 boxes * 96 apples/box = 3072 apples.\n\n2. **Boxes sold:** Half of the boxes are sold, so 32 boxes / 2 = 16 boxes are sold.\n\n3. **Boxes remaining:** The number of boxes remaining is 32 boxes - 16 boxes = 16 boxes.\n\n4. **Apples remaining after bad apples:** From the remaining 16 boxes, 39 apples go bad, so 16 boxes * 96 apples/box - 39 apples = 1536 - 39 = 1497 apples remain.\n\n5. **New boxes arrive:** 5 more boxes arrive, each with 96 apples, so 5 boxes * 96 apples/box = 480 apples.\n\n6. **Total apples:**  The total number of apples in the shop is now 1497 apples + 480 apples = 1977 apples.\n\n1977",
+      "right": true
+    },
+    {
+      "by": "gemma3:4b",
+      "question": "가게에 사과가 93개씩 든 상자가 34개 들어왔습니다. 상자의 절반을 팔았습니다. 남은 사과 중 23개가 상해서 버렸습니다. 그 뒤 같은 크기의 상자가 7개 더 들어왔습니다. 지금 가게에 있는 사과는 몇 개입니까?",
+      "expected": 2209,
+      "answer": "Here's how to solve the problem step-by-step:\n\n1. **Initial number of boxes:** The store received 34 boxes of apples.\n2. **Apples per box:** Each box contains 93 apples.\n3. **Total initial apples:** 34 boxes * 93 apples/box = 3162 apples.\n4. **Boxes sold:** Half of the boxes were sold, so 34 boxes / 2 = 17 boxes were sold.\n5. **Apples sold:** 17 boxes * 93 apples/box = 1581 apples.\n6. **Apples remaining after sales:** 3162 apples - 1581 apples = 1581 apples.\n7. **Apples discarded:** 23 apples were discarded, so 1581 apples - 23 apples = 1558 apples.\n8. **New boxes received:** 7 more boxes were received.\n9. **Apples in new boxes:** 7 boxes * 93 apples/box = 651 apples.\n10. **Total apples:** 1558 apples + 651 apples = 2209 apples.\n\nAnswer: 2209",
+      "right": true
+    },
+    {
+      "by": "gemma3:4b",
+      "question": "Mina has 1274 coins. She gives 6 coins to each of her 26 friends, then splits what is left equally among those friends. One friend then loses 6 coins and finds 83. How many coins does that friend have?",
+      "expected": 126,
+      "answer": "Here's how we can solve this problem step-by-step:\n\n1. **Coins given to friends:** Mina gives 6 coins to each of her 26 friends, so she gives away 6 * 26 = 156 coins.\n\n2. **Coins remaining:** Mina started with 1274 coins and gave away 156, leaving her with 1274 - 156 = 1118 coins.\n\n3. **Coins split equally:** The remaining coins are split equally among the 26 friends, so each friend gets 1118 / 26 = 43 coins.\n\n4. **Friend's initial coins:** The friend who loses and finds coins initially had 43 coins.\n\n5. **Coins after losing and finding:** The friend loses 6 coins and finds 83, so their final number of coins is 43 - 6 + 83 = 116 + 6 = 120 coins.\n\nAnswer: 120",
+      "right": false
+    },
+    {
+      "by": "gemma3:4b",
+      "question": "미나는 동전 2460개가 있습니다. 친구 30명에게 5개씩 준 뒤, 남은 동전을 그 친구들에게 똑같이 나눠 주었습니다. 그중 한 명이 동전 5개를 잃어버리고 73개를 주웠습니다. 그 친구가 가진 동전은 몇 개입니까?",
+      "expected": 150,
+      "answer": "Here's how to solve the problem step-by-step:\n\n1. **Initial distribution:** Mina gives away 30 * 5 = 150 coins.\n\n2. **Remaining coins:** Mina has 2460 - 150 = 2310 coins left.\n\n3. **Coins divided equally:** Mina divides the remaining coins among 30 friends: 2310 / 30 = 77 coins per friend.\n\n4. **Lost coins:** One friend loses 5 coins, so has 77 - 5 = 72 coins.\n\n5. **Recovered coins:** The friend then finds 73 coins, so now has 72 + 73 = 145 coins.\n\nAnswer: 145",
+      "right": false
+    },
+    {
+      "by": "gemma3:4b",
+      "question": "A shop gets 36 boxes with 54 apples each. Half of the boxes are sold. From the rest, 38 apples go bad and are thrown away. Then 8 more boxes of the same size arrive. How many apples are in the shop?",
+      "expected": 1366,
+      "answer": "Here's how to solve the problem step-by-step:\n\n1. **Total initial apples:** The shop starts with 36 boxes * 54 apples/box = 1944 apples.\n\n2. **Boxes sold:** Half of the boxes are sold, so 36 boxes / 2 = 18 boxes are sold.\n\n3. **Boxes remaining:** The number of boxes remaining is 36 boxes - 18 boxes = 18 boxes.\n\n4. **Apples remaining after bad apples:** From the remaining 18 boxes, 38 apples go bad, so 18 boxes * 54 apples/box - 38 apples = 972 - 38 = 934 apples.\n\n5. **New boxes arrive:** 8 more boxes arrive, each with 54 apples, so 8 boxes * 54 apples/box = 432 apples.\n\n6. **Total apples:** The total number of apples in the shop is 934 apples + 432 apples = 1366 apples.\n\n1366",
+      "right": true
+    },
+    {
+      "by": "gemma3:4b",
+      "question": "미나는 동전 990개가 있습니다. 친구 30명에게 7개씩 준 뒤, 남은 동전을 그 친구들에게 똑같이 나눠 주었습니다. 그중 한 명이 동전 7개를 잃어버리고 53개를 주웠습니다. 그 친구가 가진 동전은 몇 개입니까?",
+      "expected": 79,
+      "answer": "Here's how to solve the problem step-by-step:\n\n1. **Total given to friends:** Mina gave 30 friends 7 coins each, so she gave away 30 * 7 = 210 coins.\n\n2. **Remaining coins:** Mina started with 990 coins and gave away 210, leaving her with 990 - 210 = 780 coins.\n\n3. **Coins divided equally:** Mina divided the remaining 780 coins among her 30 friends, giving each friend 780 / 30 = 26 coins.\n\n4. **Coin loss and recovery:** One friend lost 7 coins and then found 53 coins, resulting in a net change of 53 - 7 = 46 coins.\n\n5. **Final coins for that friend:** The friend initially received 26 coins and then gained 46 coins, so that friend has 26 + 46 = 72 coins.\n\nAnswer: 72",
+      "right": false
+    },
+    {
+      "by": "gemma3:4b",
+      "question": "A train travels 66 km each hour for 34 hours, turns around and goes back 72 km, then goes forward again at double the first speed for 5 hours. How many km is it from the start?",
+      "expected": 2832,
+      "answer": "Okay, let's break down this problem step by step:\n\n**Step 1: Distance traveled in the first direction**\n\n* Speed: 66 km/hour\n* Time: 34 hours\n* Distance = Speed * Time = 66 km/hour * 34 hours = 2244 km\n\n**Step 2: Distance traveled back**\n\n* Speed: 72 km\n* Distance: 72 km\n* Time: Distance/Speed = 72 km / 72 km/hour = 1 hour\n\n**Step 3: Distance traveled in the second direction**\n\n* Speed: 66 km/hour * 2 = 132 km/hour\n* Time: 5 hours\n* Distance = Speed * Time = 132 km/hour * 5 hours = 660 km\n\n**Step 4: Total distance from the start**\n\n* Distance traveled forward: 2244 km\n* Distance traveled back: -72 km\n* Distance traveled forward again: 660 km\n* Total Distance = 2244 km - 72 km + 660 km = 2832 km\n\n**Answer:**\n2832",
+      "right": true
+    },
+    {
+      "by": "gemma3:4b",
+      "question": "가게에 사과가 32개씩 든 상자가 14개 들어왔습니다. 상자의 절반을 팔았습니다. 남은 사과 중 80개가 상해서 버렸습니다. 그 뒤 같은 크기의 상자가 6개 더 들어왔습니다. 지금 가게에 있는 사과는 몇 개입니까?",
+      "expected": 336,
+      "answer": "Here's how to solve the problem step-by-step:\n\n1. **Initial boxes:** The store received 14 boxes of apples.\n2. **Apples per box:** Each box contains 32 apples.\n3. **Total initial apples:** 14 boxes * 32 apples/box = 448 apples\n4. **Boxes sold:** Half of the boxes were sold, so 14 boxes / 2 = 7 boxes were sold.\n5. **Apples sold:** 7 boxes * 32 apples/box = 224 apples\n6. **Apples remaining after sales:** 448 apples - 224 apples = 224 apples\n7. **Apples discarded:** 80 apples were discarded, so 224 apples - 80 apples = 144 apples\n8. **Additional boxes:** 6 more boxes arrived, each containing 32 apples.\n9. **Additional apples:** 6 boxes * 32 apples/box = 192 apples\n10. **Total apples:** 144 apples + 192 apples = 336 apples\n\nAnswer: 336",
+      "right": true
+    },
+    {
+      "by": "gemma3:4b",
+      "question": "A shop gets 16 boxes with 66 apples each. Half of the boxes are sold. From the rest, 77 apples go bad and are thrown away. Then 6 more boxes of the same size arrive. How many apples are in the shop?",
+      "expected": 847,
+      "answer": "Here's the step-by-step solution:\n\n1. **Initial number of apples:** The shop starts with 16 boxes * 66 apples/box = 1056 apples.\n\n2. **Boxes sold:** Half of the boxes are sold, so 16 boxes / 2 = 8 boxes are sold.\n\n3. **Remaining boxes:** The number of remaining boxes is 16 boxes - 8 boxes = 8 boxes.\n\n4. **Apples remaining after sales:** The number of apples remaining is 8 boxes * 66 apples/box = 528 apples.\n\n5. **Apples going bad:** 77 apples go bad.\n\n6. **Apples remaining after bad apples:** The number of good apples remaining is 528 apples - 77 apples = 451 apples.\n\n7. **New boxes arrive:** 6 more boxes arrive, each with 66 apples, so 6 boxes * 66 apples/box = 396 apples.\n\n8. **Total apples:** The total number of apples in the shop is 451 apples + 396 apples = 847 apples.\n\nAnswer: 847",
+      "right": true
+    },
+    {
+      "by": "gemma3:4b",
+      "question": "미나는 동전 1152개가 있습니다. 친구 36명에게 7개씩 준 뒤, 남은 동전을 그 친구들에게 똑같이 나눠 주었습니다. 그중 한 명이 동전 7개를 잃어버리고 86개를 주웠습니다. 그 친구가 가진 동전은 몇 개입니까?",
+      "expected": 111,
+      "answer": "Here's how to solve the problem step-by-step:\n\n1. **Initial distribution:** Mina gives 7 coins to each of the 36 friends, so she gives away 7 * 36 = 252 coins.\n\n2. **Remaining coins:** Mina started with 1152 coins and gave away 252, leaving her with 1152 - 252 = 900 coins.\n\n3. **Sharing with friends:** Mina divides the remaining 900 coins equally among her friends. This means she gives away 900 / 36 = 25 coins to each friend.\n\n4. **Coin loss and recovery:** One friend loses 7 coins but finds 86 coins, so the net change is 86 - 7 = 79 coins.\n\n5. **Final coins for that friend:** The friend started with 25 coins and gained 79, so they have 25 + 79 = 104 coins.\n\nAnswer: 104",
+      "right": false
+    },
+    {
+      "by": "gemma3:4b",
+      "question": "Mina has 2244 coins. She gives 7 coins to each of her 34 friends, then splits what is left equally among those friends. One friend then loses 7 coins and finds 59. How many coins does that friend have?",
+      "expected": 118,
+      "answer": "Here's how to solve the problem step-by-step:\n\n1. **Coins given to friends:** Mina gives 7 coins to each of her 34 friends, so she gives away 7 * 34 = 238 coins.\n\n2. **Coins remaining:** She started with 2244 coins and gave away 238, leaving her with 2244 - 238 = 1999 + 1 = 2006 coins.\n\n3. **Coins split equally:** She splits the remaining 2006 coins equally among her 34 friends, so each friend receives 2006 / 34 = 58 coins.\n\n4. **Friend's initial coins:** One friend started with 58 coins.\n\n5. **Friend loses coins:** The friend loses 7 coins, so they have 58 - 7 = 51 coins.\n\n6. **Friend finds coins:** The friend then finds 59 coins, so they have 51 + 59 = 110 coins.\n\nAnswer: 110",
+      "right": false
+    },
+    {
+      "by": "gemma3:4b",
+      "question": "가게에 사과가 97개씩 든 상자가 36개 들어왔습니다. 상자의 절반을 팔았습니다. 남은 사과 중 73개가 상해서 버렸습니다. 그 뒤 같은 크기의 상자가 3개 더 들어왔습니다. 지금 가게에 있는 사과는 몇 개입니까?",
+      "expected": 1964,
+      "answer": "Here's how to solve the problem step-by-step:\n\n1. **Initial number of boxes:** The store received 36 boxes.\n2. **Boxes sold:** The store sold half of the boxes, which is 36 / 2 = 18 boxes.\n3. **Boxes remaining:** After selling, the store had 36 - 18 = 18 boxes left.\n4. **Apples wasted:** The store wasted 73 apples, which means 73 apples were taken out of the 18 remaining boxes.  This is impossible, so let's re-interpret the problem. The question says \"left 73 apples that were in the boxes\". This means that 73 apples were removed from the remaining boxes.\n5. **Apples in remaining boxes:** The number of apples remaining in the 18 boxes is 18 * 97 - 73 = 1746 - 73 = 1673.\n6. **New boxes:** 3 more boxes arrived, each with 97 apples, so 3 * 97 = 291 new apples.\n7. **Total apples:** The total number of apples in the store is now 1673 + 291 = 1964.\n\nAnswer: 1964",
+      "right": true
+    },
+    {
+      "by": "gemma3:4b",
+      "question": "A train travels 57 km each hour for 26 hours, turns around and goes back 23 km, then goes forward again at double the first speed for 3 hours. How many km is it from the start?",
+      "expected": 1801,
+      "answer": "Here's how to solve the problem step-by-step:\n\n1. **First Leg:** The train travels 57 km/hour for 26 hours.\n   Distance = Speed x Time = 57 km/hour * 26 hours = 1482 km\n\n2. **Return Trip:** The train turns around and travels back 23 km.\n   Distance = 23 km\n\n3. **Second Leg:** The train then travels forward at double the first speed (57 km/hour * 2 = 114 km/hour) for 3 hours.\n   Distance = Speed x Time = 114 km/hour * 3 hours = 342 km\n\n4. **Total Distance:** Now we calculate the total distance from the start.\n   Total Distance = Distance of first leg + Distance of return trip + Distance of second leg\n   Total Distance = 1482 km + 23 km + 342 km = 1847 km\n\nAnswer: 1847",
+      "right": false
+    },
+    {
+      "by": "gemma3:4b",
+      "question": "미나는 동전 1984개가 있습니다. 친구 32명에게 8개씩 준 뒤, 남은 동전을 그 친구들에게 똑같이 나눠 주었습니다. 그중 한 명이 동전 8개를 잃어버리고 88개를 주웠습니다. 그 친구가 가진 동전은 몇 개입니까?",
+      "expected": 142,
+      "answer": "Here's how to solve the problem step-by-step:\n\n1. **Initial distribution:** Mina gives 32 friends 8 coins each, so she gives away 32 * 8 = 256 coins.\n\n2. **Remaining coins:** Mina started with 1984 coins and gave away 256, leaving her with 1984 - 256 = 1728 coins.\n\n3. **Dividing remaining coins:** Mina divides the remaining 1728 coins equally among her 32 friends, giving each friend 1728 / 32 = 54 coins.\n\n4. **Lost coins:** One friend loses 8 coins, so they have 54 - 8 = 46 coins.\n\n5. **Coins found:** The friend finds 88 coins, so they now have 46 + 88 = 134 coins.\n\nAnswer: 134",
+      "right": false
+    },
+    {
+      "by": "gemma3:4b",
+      "question": "Mina has 2006 coins. She gives 8 coins to each of her 34 friends, then splits what is left equally among those friends. One friend then loses 8 coins and finds 64. How many coins does that friend have?",
+      "expected": 115,
+      "answer": "Here's how to solve the problem step-by-step:\n\n1. **Coins given to friends:** Mina gives 8 coins to each of her 34 friends, so she gives away 8 * 34 = 272 coins.\n\n2. **Coins remaining:** Mina started with 2006 coins and gave away 272, so she has 2006 - 272 = 1734 coins left.\n\n3. **Coins split equally:** Mina splits the remaining 1734 coins equally among her 34 friends.  This means each friend gets 1734 / 34 = 50.882... coins. Since she can't give out a fraction of a coin, there must have been a mistake. Let's re-examine the problem.\n\nMina starts with 2006 coins.\nShe gives 8 coins to each of her 34 friends, so she gives away 8 * 34 = 272 coins.\nRemaining coins: 2006 - 272 = 1734 coins.\nShe splits these equally among the 34 friends.\nCoins each friend receives: 1734 / 34 = 50.88... This is incorrect. Let's re-calculate.\n\nLet's consider the remaining coins after giving to the friends. \nMina gives 8 coins to each of 34 friends, so she gives away 8 * 34 = 272 coins.\nRemaining coins: 2006 - 272 = 1734 coins.\nShe then splits these equally among the 34 friends.\nSo each friend gets 1734 / 34 = 50.88235... This isn't an integer, so we've made a mistake.\n\nLet's redo the calculations, more carefully:\nMina has 2006 coins.\nShe gives 8 coins to each of her 34 friends.\nTotal coins given away: 8 * 34 = 272 coins\nRemaining coins: 2006 - 272 = 1734 coins.\nShe splits what's left equally among her 34 friends.\nCoins per friend: 1734 / 34 = 50.88235... This needs to be an integer.\n\nLet's make sure we understand the problem. Mina gives 8 coins to *each* of her 34 friends. Then she splits what is *left* equally among those friends.\nShe gives 8 coins to each of her 34 friends.\nCoins given out: 8 * 34 = 272\nRemaining coins: 2006 - 272 = 1734\nThen she splits these 1734 equally among the 34 friends.\nEach friend receives: 1734 / 34 = 50.88... This is incorrect.\n\nLet's revisit the process.\nMina starts with 2006 coins.\nShe gives 8 coins to each of her 34 friends.\nTotal coins given out: 8 * 34 = 272 coins.\nCoins remaining: 2006 - 272 = 1734 coins.\nThese 1734 coins are split equally among the 34 friends.\nCoins each friend gets: 1734 / 34 = 50.88... This doesn't make sense, because we must be able to split the coins equally.\nWe must have made an error.\n\nLet's interpret \"splits what is left equally among those friends\" differently.\nShe gives 8 coins to each of her 34 friends.  This uses up 8 * 34 = 272 coins.\nRemaining coins: 2006 - 272 = 1734 coins.\nShe then splits these 1734 equally among the 34 friends.\nThe result must be an integer.\n\nThe number of coins must be wrong or we misunderstood something.\nPerhaps we need to rephrase the question. It could mean that after giving 8 coins to each friend, the remainder (if any) is then split.\nBut it says she \"splits what is left equally\".\n\nLet's try a different approach.\nMina has 2006 coins.\nShe gives 8 coins to each of her 34 friends.\nTotal coins given to friends = 8 * 34 = 272 coins.\nRemaining coins = 2006 - 272 = 1734 coins.\nShe splits these equally among the 34 friends.\nEach friend gets 1734 / 34 = 50.882... coins. This is wrong because we can't have fractions of coins.\n\nLet's reconsider the problem statement. \"splits what is left equally among those friends.\"\nThis means that after giving coins to her friends, the remaining coins are divided equally.\nThe coins given away: 8 * 34 = 272\nRemaining coins: 2006 - 272 = 1734\nThe number of friends is 34.\nThe number of coins each friend gets: 1734 / 34",
+      "right": false
+    },
+    {
+      "by": "gemma3:4b",
+      "question": "기차가 한 시간에 25km씩 26시간을 달린 뒤, 방향을 돌려 60km를 되돌아갔습니다. 다시 앞으로 처음 속도의 두 배로 4시간을 달렸습니다. 출발한 곳에서 몇 km 떨어져 있습니까?",
+      "expected": 790,
+      "answer": "Here's how to break down the problem step-by-step:\n\n1. **First Leg:**\n   * Distance: 25 km/hour * 26 hours = 650 km\n\n2. **Return Trip:**\n   * Distance: 60 km\n\n3. **Second Leg (Double Speed):**\n   * Speed: 25 km/hour * 2 = 50 km/hour\n   * Distance: 50 km/hour * 4 hours = 200 km\n\n4. **Total Distance from Start:**\n   * Total: 650 km + 60 km + 200 km = 910 km\n\n5. **Final Position:**\n    * The distance is 910 km.\n\nAnswer: 910",
+      "right": false
+    },
+    {
+      "by": "gemma3:4b",
+      "question": "Mina has 962 coins. She gives 4 coins to each of her 26 friends, then splits what is left equally among those friends. One friend then loses 4 coins and finds 22. How many coins does that friend have?",
+      "expected": 55,
+      "answer": "Here's how we can solve this problem step-by-step:\n\n1. **Coins given to friends:** Mina gives 4 coins to each of her 26 friends, so she gives away 4 * 26 = 104 coins.\n\n2. **Coins remaining:** Mina started with 962 coins and gave away 104, leaving her with 962 - 104 = 858 coins.\n\n3. **Coins split equally:** Mina splits the remaining 858 coins equally among her 26 friends.  So each friend gets 858 / 26 = 32.923... coins. Since she can only give whole coins, we'll round this down to 32 coins per friend. However, this isn't quite right, so let's redo the calculation.\n\n4. **Correct division:** 858 / 26 = 32 with a remainder of 16.  So, each friend gets 32 coins, and there are 16 coins left over. But, the problem says she *splits what is left equally* among her friends, so we should recalculate the number of coins left over.\n   The problem states that Mina splits what is left equally among her friends. So we must do the following:\n   Mina gives 4 coins to each of her 26 friends, so she gives away 4 * 26 = 104 coins.\n   The number of coins remaining is 962 - 104 = 858 coins.\n   She splits these 858 coins equally among the 26 friends.\n   The number of coins each friend gets is 858 / 26 = 32.923... which is not possible since she can only give whole coins.\n\nLet's assume the remaining coins are split equally among the friends. \nThe remainder of 858 / 26 is 16.\nSo she gives each friend 32 coins and has 16 left over.\nHowever the question says she *splits what is left equally among those friends* which implies she gives the remaining coins to her friends so that they each get the same number of coins.\n\nLet's consider the problem differently: Mina gives 4 coins to each of her 26 friends. So she gives away a total of 4 * 26 = 104 coins.\nThen she has 962 - 104 = 858 coins left.\nMina splits the 858 coins equally among the 26 friends. The number of coins each friend gets is 858 / 26 = 32.923... This must be rounded down since she can only give whole coins. So each friend gets 32 coins. But this doesn't use up all of the coins. \n\nLet's calculate the total number of coins given to her friends: 4 coins/friend * 26 friends = 104 coins.\nThe number of coins Mina has left after giving coins to friends is 962 - 104 = 858 coins.\nThen she splits the remaining coins equally among the friends.  The number of coins each friend gets is 858 / 26 = 32.923... which is approximately 32.92. This doesn't make sense. Let's try this another way.\n\nLet the number of coins each friend has after receiving coins from Mina be $x$.\nMina starts with 962 coins. She gives 4 coins to each of her 26 friends.\nTotal coins given away: $4 \\times 26 = 104$.\nRemaining coins with Mina: $962 - 104 = 858$.\nMina splits the remaining coins equally among her 26 friends.\nSo, $26x = 858$.\n$x = \\frac{858}{26} = 32.923...$\nSince the number of coins must be a whole number, there is an error in the problem or we are misinterpreting the problem.\n\nLet's proceed as the problem states. One friend loses 4 coins and finds 22. Let's call this friend F.\nF started with $x$ coins. After giving 4 coins to each of the 26 friends, F has $x$ coins.\nThen F loses 4 coins and finds 22 coins, so F has $x - 4 + 22 = x + 18$ coins.\nSince each friend receives 32.923... coins, we can round it to 33 coins.\nSo, $x = 33$.\nThen F has $33 + 18 = 51$ coins.\n\nHowever, we need to find the exact number of coins that the one friend has. We know the one friend received 32.923... coins.\nSince $858 = 26 \\times 32 + 16$, each friend gets 32 coins and 16 coins remain.\nIf we assume the 16 coins are split among the friends as well, then each friend gets 32+1 = 33 coins.\n\nOne friend loses 4 coins and finds 22. So the number of coins that friend has is $33 - 4 + 22 =",
+      "right": false
+    },
+    {
+      "by": "gemma3:4b",
+      "question": "미나는 동전 1326개가 있습니다. 친구 34명에게 6개씩 준 뒤, 남은 동전을 그 친구들에게 똑같이 나눠 주었습니다. 그중 한 명이 동전 6개를 잃어버리고 46개를 주웠습니다. 그 친구가 가진 동전은 몇 개입니까?",
+      "expected": 79,
+      "answer": "Here's how to solve the problem step-by-step:\n\n1. **Initial distribution:** Mina gives 34 * 6 = 204 coins to her friends.\n\n2. **Remaining coins:** Mina has 1326 - 204 = 1122 coins left.\n\n3. **Dividing remaining coins:** Mina divides the remaining coins among her friends: 1122 / 34 = 33 coins per friend (with a remainder). Since she divided it equally, this means 1122 is divisible by 34.\n\n4. **Lost coins:** One friend loses 6 coins, so they have 6 - 6 = 0 coins.\n\n5. **Coins recovered:** That same friend finds 46 coins, so they have 0 + 46 = 46 coins.\n\nAnswer: 46",
+      "right": false
+    },
+    {
+      "by": "gemma3:4b",
+      "question": "Mina has 1204 coins. She gives 6 coins to each of her 14 friends, then splits what is left equally among those friends. One friend then loses 6 coins and finds 36. How many coins does that friend have?",
+      "expected": 116,
+      "answer": "Here's how we can solve this problem step-by-step:\n\n1. **Coins given to friends:** Mina gives 6 coins to each of her 14 friends, so she gives away 6 * 14 = 84 coins.\n\n2. **Coins remaining:** Mina started with 1204 coins and gave away 84, leaving her with 1204 - 84 = 1120 coins.\n\n3. **Coins split equally:** She splits the remaining 1120 coins equally among her 14 friends. So each friend gets 1120 / 14 = 80 coins.\n\n4. **First friend's coins after splitting:** The first friend received 80 coins.\n\n5. **First friend's coins after losing and finding:** The first friend loses 6 coins, so has 80 - 6 = 74 coins. Then, the friend finds 36 coins, so has 74 + 36 = 110 coins.\n\nAnswer: 110",
+      "right": false
+    },
+    {
+      "by": "gemma3:4b",
+      "question": "미나는 동전 1860개가 있습니다. 친구 20명에게 9개씩 준 뒤, 남은 동전을 그 친구들에게 똑같이 나눠 주었습니다. 그중 한 명이 동전 9개를 잃어버리고 32개를 주웠습니다. 그 친구가 가진 동전은 몇 개입니까?",
+      "expected": 116,
+      "answer": "Here's how to solve the problem step-by-step:\n\n1. **Initial distribution:** Mina gives 9 coins to each of the 20 friends, so she distributes 9 * 20 = 180 coins.\n\n2. **Remaining coins:** Mina started with 1860 coins and distributed 180, leaving her with 1860 - 180 = 1680 coins.\n\n3. **Dividing remaining coins:** She divides the remaining 1680 coins among her friends, so each friend gets an additional 1680 / 20 = 84 coins.\n\n4. **Friend loses coins:** One friend loses 9 coins, so they have 84 - 9 = 75 coins.\n\n5. **Friend finds coins:** The friend then finds 32 coins, so they have 75 + 32 = 107 coins.\n\nAnswer: 107",
+      "right": false
+    },
+    {
+      "by": "phi3.5:latest",
+      "question": "A shop gets 16 boxes with 64 apples each. Half of the boxes are sold. From the rest, 65 apples go bad and are thrown away. Then 8 more boxes of the same size arrive. How many apples are in the shop?",
+      "expected": 959,
+      "answer": "Step 1: Calculate the number of boxes sold.\nSince half of the 16 boxes are sold, that means 16 / 2 = 8 boxes are sold.\n\nStep 2: Calculate the remaining boxes in the shop after the sale.\nThere were originally 16 boxes, and 8 boxes were sold, so there are 16 - 8 = 8 boxes left in the shop.\n\nStep 3: Calculate the total number of apples in the remaining boxes before any go bad.\nEach box has 64 apples, so the 8 boxes have 8 * 64 = 512 apples.\n\nStep 4: Calculate the number of apples that go bad.\n65 apples go bad from the remaining boxes, but since we only have 512 apples and 65 is more than what we have, all the apples would go bad, and we would be left with none.\n\nStep 5: Account for the new boxes that arrive.\n8 more boxes of the same size, each with 64 apples, arrive, so that adds 8 * 64 = 512 apples to the shop.\n\nStep 6: Combine the remaining good apples (if any) with the new apples.\nSince all the apples from the remaining boxes went bad, we only have the new apples to consider, which is 512.\n\nThe final number of apples in the shop is 512.\n\nThe answer is: 512.",
+      "right": false
+    },
+    {
+      "by": "phi3.5:latest",
+      "question": "미나는 동전 1216개가 있습니다. 친구 38명에게 3개씩 준 뒤, 남은 동전을 그 친구들에게 똑같이 나눠 주었습니다. 그중 한 명이 동전 3개를 잃어버리고 83개를 주웠습니다. 그 친구가 가진 동전은 몇 개입니까?",
+      "expected": 112,
+      "answer": "1. 미나는 동전 1216개를 38명의 친구에게 준 3개씩, 즉 38 * 3 = 114개의 동전을 나눠줍니다.\n2. 나머지 동전을 남기기 위해, 나머지 동전을 알아두기 위해 1216 - 114 = 1002개의 동전을 남겼습니다.\n3. 이 1002개의 동전을 다시 38명으로 나누기 전에, 한 명의 친구가 받은 동전 수를 알아두기 위해 1002을 38로 나눕니다. 이는 나눈 동전의 각 숫자가 같다는 것을 의미합니다. 1002을 38로 나눈 결과, 각 친자는 2(2/38는 동전을 나누는 데 사용할 수 없기 때문에 이 부분을 고려하지 않습니다.\n4. 2/38을 단순화하기 위해, 소수를 38로 간단힌 분모를 양으로 반납할 수 있으므로, 2/38은 1/19가 됩니다. 따라서, 각 친자는 1002 / 19 = 51개의 동전을 받습니다.\n\n답은 1002을 주워 받은 한 명의 친구가 51개의 동전을 가지고 있다는 것으로, 따라서:\n\n51\n\n답은: 51",
+      "right": false
+    },
+    {
+      "by": "phi3.5:latest",
+      "question": "A shop gets 12 boxes with 97 apples each. Half of the boxes are sold. From the rest, 79 apples go bad and are thrown away. Then 4 more boxes of the same size arrive. How many apples are in the shop?",
+      "expected": 891,
+      "answer": "Step 1: Calculate the number of boxes that are sold. Since half of the boxes are sold, we take the total number of boxes (12) and divide by 2:\n12 boxes / 2 = 6 boxes sold.\n\nStep 2: Calculate the number of boxes remaining:\n12 boxes - 6 boxes sold = 6 boxes remaining.\n\nStep 3: Calculate the total number of apples in the remaining boxes before any go bad:\n6 boxes * 97 apples/box = 582 apples.\n\nStep 4: Calculate the number of apples that go bad:\n79 apples go bad.\n\nStep 5: Subtthy the number of bad apples from the remaining total:\n582 apples - 79 apples = 503 apples remaining.\n\nStep 6: Account for the additional boxes that arrive:\n4 boxes arrive, each with 97 apples, so:\n4 boxes * 97 apples/box = 388 apples.\n\nStep 7: Add the newly arrived apples to the remaining good apples:\n503 apples + 388 apples = 891 apples.\n\nSo, there are 891 apples in the shop after the additional boxes arrive.\n\nThe final answer is 891.",
+      "right": true
+    },
+    {
+      "by": "phi3.5:latest",
+      "question": "가게에 사과가 34개씩 든 상자가 24개 들어왔습니다. 상자의 절반을 팔았습니다. 남은 사과 중 68개가 상해서 버렸습니다. 그 뒤 같은 크기의 상자가 3개 더 들어왔습니다. 지금 가게에 있는 사과는 몇 개입니까?",
+      "expected": 442,
+      "answer": "1. 가게에서 상자의 절반을 판매했으니, 34개의 상자가 24개가 남습니다. 이는 모둔 사과를 나타내는 상자입니다.\n   34 / 2 = 17개의 모둔 상자\n\n2. 이제 모둔 상자에서 68개의 사과가 버려졌습니다. 이는 가게에서 출석하지 않은 사과가 너무 많아서 68개가 버려졌습니다. 이로인해 남은 사과는 0입니다.\n\n3. 그 뒤에 3개의 같은 크기의 상자가 들어올 예정입니다. 이는 같은 사과 수를 담을 것입니다. 각 상자에는 34개의 사과가 들어있어 총 34개 * 3 = 102개의 사과가 됩니다.\n\n따라서, 지금 가게에는 102개의 사과가 있습니다.\n\n답: 102",
+      "right": false
+    },
+    {
+      "by": "phi3.5:latest",
+      "question": "A train travels 34 km each hour for 28 hours, turns around and goes back 69 km, then goes forward again at double the first speed for 3 hours. How many km is it from the start?",
+      "expected": 1087,
+      "answer": "Step 1: Calculate the distance traveled in the first leg of the trip.\nThe train travels 34 km each hour for 28 hours, so the distance for the first leg is:\n34 km/hour * 28 hours = 952 km\n\nStep 2: Calculate the distance traveled when the train turns around and goes back 69 km.\nWhen it turns around, it covers 69 km back towards the starting point, so we subtract this from the distance traveled during the first leg:\n952 km - 69 km = 883 km\n\nStep 3: Determine the speed for the second leg of the trip.\nThe train goes forward at double the first speed for 3 hours. The first speed is 34 km/hour, so the second speed is:\n34 km/hour * 2 = 68 km/hour\n\nStep 4: Calculate the distance traveled in the second leg of the trip.\nAt the doubled speed, the train travels for 3 hours, so the distance for the second leg is:\n68 km/hour * 3 hours = 204 km\n\nStep 5: Determine the final position relative to the starting point.\nSince the train went back 69 km first, we need to subtract the second leg distance from this remaining distance:\n883 km - 204 km = 679 km\n\nThe train is 679 km away from the starting point after completing its journey.\n\nThe final answer is:\n679",
+      "right": false
+    },
+    {
+      "by": "phi3.5:latest",
+      "question": "기차가 한 시간에 38km씩 18시간을 달린 뒤, 방향을 돌려 89km를 되돌아갔습니다. 다시 앞으로 처음 속도의 두 배로 3시간을 달렸습니다. 출발한 곳에서 몇 km 떨어져 있습니까?",
+      "expected": 823,
+      "answer": "1. 기차가 한 시간에 38km를 달린 뒤, 총 거리는:\n38 km/h * 18 h = 684 km\n\n2. 방향을 돌려 89km를 되돌리면:\n684 km - 89 km = 595 km 남아 있습니다\n\n3. 다시 앞으로 속도의 두 배로 3시간을 달린 후, 속도는:\n2 * 38 km/h = 76 km/h\n3시간 동안 거리는:\n76 km/h * 3 h = 228 km\n\n4. 처음 속도와 다시 달린 후의 총 거리:\n595 km + 228 km = 823 km\n\n따라서 기차는 출발한 곳에서 823 km 떨어져 있습니다.\n\n출려는 거리: 823\n\n823",
+      "right": true
+    },
+    {
+      "by": "phi3.5:latest",
+      "question": "A shop gets 24 boxes with 97 apples each. Half of the boxes are sold. From the rest, 21 apples go bad and are thrown away. Then 4 more boxes of the same size arrive. How many apples are in the shop?",
+      "expected": 1531,
+      "answer": "Step 1: Determine the number of boxes sold and the remaining boxes.\nThe shop starts with 24 boxes, and half of them are sold. So, half of 24 is 12. This means 12 boxes are sold, and 12 boxes remain.\n\nStep 2: Calculate the total number of apples in the remaining boxes before any go bad.\nEach box contains 97 apples, so the total number of apples in the remaining 12 boxes is 12 boxes * 97 apples/box = 1144 apples.\n\nStep 3: Account for the apples that go bad.\nFrom the remaining boxes, 21 apples go bad, so we subtract these from the total.\n1144 apples - 21 apples = 1123 apples.\n\nStep 4: Account for the new boxes that arrive.\n4 more boxes arrive, each containing 97 apples. So, the total number of apples added is 4 boxes * 97 apples/box = 388 apples.\n\nStep 5: Add the remaining good apples to the new apples brought into the shop.\n1123 apples (remaining after the bad ones are removed) + 388 apples (new arrivals) = 1511 apples.\n\nTherefore, the shop now has 1511 apples.\n\nThe final answer, written alone on the last line, is: 1511.",
+      "right": false
+    },
+    {
+      "by": "phi3.5:latest",
+      "question": "미나는 동전 3572개가 있습니다. 친구 38명에게 5개씩 준 뒤, 남은 동전을 그 친구들에게 똑같이 나눠 주었습니다. 그중 한 명이 동전 5개를 잃어버리고 32개를 주웠습니다. 그 친구가 가진 동전은 몇 개입니까?",
+      "expected": 121,
+      "answer": "1. 미나는 동전 3572개를 친구 38명에게 5개씩 준다시피합니다. 이는 총 38명 * 5개 = 190개의 동전을 주었습니다.\n20. 이 거래를 위해서는 3572 - 190 = 3382개의 동전이 남아 있었습니다.\n3. 그러나 이 남은 동전들을 분산하기 전에 친구 하나가 5개의 동전을 잃으며 32개를 받습니다.\n4. 따라서 이 친구가 가진 동전의 수는 32 + 5 = 37개입니다.\n\n따라서, 이 친구는 37개의 동전을 가졌습니다. 답은: 37.",
+      "right": false
+    },
+    {
+      "by": "phi3.5:latest",
+      "question": "Mina has 1148 coins. She gives 7 coins to each of her 28 friends, then splits what is left equally among those friends. One friend then loses 7 coins and finds 30. How many coins does that friend have?",
+      "expected": 64,
+      "answer": "Step 1: Calculate the total number of coins Mina gives to her 28 friends.\nMina gives 7 coins to each of her 28 friends, so we multiply 7 by 28.\n7 * 28 = 196 coins\n\nStep 2: Subtthy the total number of coins given to her friends from Mina's initial amount of coins.\nMina had 1148 coins, so we subtract the 196 coins she gave away.\n1148 - 196 = 952 coins remaining\n\nStep 3: Divide the remaining coins equally among her 28 friends.\n952 coins / 28 friends = 33 coins each, with a remainder because 952 is not perfectly divisible by 28.\nEach friend would initially have 33 coins, and there would be some coins left over.\n\nStep 4: Determine the number of leftover coins after the equal split.\nThe remainder when 952 is divided by 28 is 20 (since 28 * 33 = 814 and 952 - 814 = 138, and 138 / 28 = 4 with a remainder of 20).\n\nStep 5: Account for the lost coins and found coins for the one friend.\nThis friend loses 7 of the 33 coins and then finds 30 more.\nSo, starting with 33 coins, losing 7 leaves them with 30, and finding 30 adds back up to the original amount.\n33 - 7 + 30 = 53 coins\n\nThe friend ends up with 53 coins after losing some and finding more.\n\nThe final answer is 53.",
+      "right": false
+    },
+    {
+      "by": "phi3.5:latest",
+      "question": "기차가 한 시간에 94km씩 38시간을 달린 뒤, 방향을 돌려 38km를 되돌아갔습니다. 다시 앞으로 처음 속도의 두 배로 3시간을 달렸습니다. 출발한 곳에서 몇 km 떨어져 있습니까?",
+      "expected": 4098,
+      "answer": "1. 기차가 한 시간에 94km를 달리고 38시간 달린 뒤에는 총 거리 = 94km/시간 * 38시간 = 3692km\n2. 방향을 돌려 38km를 되돌리면 남은 거리 = 3692km - 38km = 3654km\n3. 그 다음에 처음 속도의 두 배로 3시간을 달리면, 속도 = 2 * 94km/시간 = 188km/시간\n4. 이 시간 동안 달리는 거리 = 188km/시간 * 3시간 = 564km\n5. 출발한 곳에서의 현재 거리 = 3654km - 564km = 3090km\n\n따라서 기차는 3090km 떨어져 있습니다.\n\n넘치\n3090",
+      "right": false
+    },
+    {
+      "by": "phi3.5:latest",
+      "question": "A shop gets 32 boxes with 96 apples each. Half of the boxes are sold. From the rest, 39 apples go bad and are thrown away. Then 5 more boxes of the same size arrive. How many apples are in the shop?",
+      "expected": 1977,
+      "answer": "Step 1: Calculate the number of boxes sold.\nSince half of the boxes are sold, we have:\n32 boxes / 2 = 16 boxes sold.\n\nStep 2: Determine the number of boxes remaining.\nWe started with 32 boxes and sold 16, so we have:\n32 boxes - 16 boxes = 16 boxes remaining.\n\nStep 3: Calculate the total number of apples in the remaining boxes.\nEach box has 96 apples, so the total number of apples in the remaining boxes is:\n16 boxes * 96 apples/box = 1536 apples.\n\nStep 4: Account for the apples that went bad.\n39 apples went bad and were thrown away, so we subtract those from the total:\n1536 apples - 39 apples = 1497 apples remaining.\n\nStep 5: Account for the additional boxes that arrived.\n5 more boxes arrived, each with 96 apples, so we add:\n5 boxes * 96 apples/box = 480 apples.\n\nStep 6: Calculate the final total number of apples in the shop.\nAdd the remaining apples to the new ones brought in:\n1497 apples + 480 apples = 1977 apples.\n\nTherefore, there are 1977 apples in the shop after the transactions.\n\nThe final answer is 1977.",
+      "right": true
+    },
+    {
+      "by": "phi3.5:latest",
+      "question": "가게에 사과가 93개씩 든 상자가 34개 들어왔습니다. 상자의 절반을 팔았습니다. 남은 사과 중 23개가 상해서 버렸습니다. 그 뒤 같은 크기의 상자가 7개 더 들어왔습니다. 지금 가게에 있는 사과는 몇 개입니까?",
+      "expected": 2209,
+      "answer": "1. 가게에 들어올 때 93개의 사과가 있었고, 상자의 절반을 팔았습니다. 이 상황을 이해하기 위해 다음을 계산합니다:\n\n93 / 2 = 46.5\n\n분수를 가질 수 없으므로, 가게는 46개의 상자를 판�0개를 팔았습니다 (가게는 상자의 정수로 팔 수를 계산합니다).\n\n이제 이 상황에서 남은 사과를 계산해봅시다:\n\n93 - (46 * 93) = 93 - 46.5 * 2 = 93 - 46 = 93 - 92 = 1.5\n\n따라서, 46개의 상자에서 1.5개의 사과가 남아 있었습니다. 그러나 문제에서는 상해서 23개의 사과가 폐기되었다고 명시하고 있으므로, 이 1.5개와 23개를 더하여 다음과 같이 됩니다:\n\n1.5 + 23 = 24.5\n\n이제 7개의 같은 크기의 상자가 지금 가게에 들어올 거였습니다. 각 상자에는 1.5개의 사과가 있었음을 고려하여:\n\n24.5 - (7 * 1.5) = 24.5 - 10.5 = 14\n\n따라서, 현재 가게에 14개의 사과가 남아 있습니다.\n\n최종 답은:\n\n14",
+      "right": false
+    },
+    {
+      "by": "phi3.5:latest",
+      "question": "Mina has 1274 coins. She gives 6 coins to each of her 26 friends, then splits what is left equally among those friends. One friend then loses 6 coins and finds 83. How many coins does that friend have?",
+      "expected": 126,
+      "answer": "Step 1: Calculate the total number of coins Mina gives to her friends initially.\nMina gives 6 coins to each of her 26 friends, so we multiply 6 by 26:\n6 coins/friend * 26 friends = 156 coins\n\nStep 2: Subtract the total number of coins given from Mina's initial amount of coins.\nMina has 1274 coins initially, so we subtract the 156 coins she gives away:\n1274 coins - 156 coins = 1118 coins remaining\n\nStep 3: Divide the remaining coins equally among her friends.\nSince she has 26 friends, we divide the 1118 coins by 26:\n1118 coins / 26 friends = 43 coins/friend with a remainder because 1118 is not perfectly divisible by 26.\n\nStep 4: Determine the coins each friend has before the loss and find.\nEach friend would initially have 43 coins.\n\nStep 5: Account for the loss and found coins.\nOne friend loses 6 coins from their share, and then finds 83 coins. So we subtract the lost coins and add the found coins to their share:\n43 coins - 6 coins + 83 coins = 100 coins\n\nTherefore, the friend ends up with 100 coins.\n\nThe final answer, written on the last line as requested, is:\n100",
+      "right": false
+    },
+    {
+      "by": "phi3.5:latest",
+      "question": "미나는 동전 2460개가 있습니다. 친구 30명에게 5개씩 준 뒤, 남은 동전을 그 친구들에게 똑같이 나눠 주었습니다. 그중 한 명이 동전 5개를 잃어버리고 73개를 주웠습니다. 그 친구가 가진 동전은 몇 개입니까?",
+      "expected": 150,
+      "answer": "1. 미나는 친구들에게 동전을 나눠주었습니다. 총 30명의 친구가 있으며, 각 친구에게 5개의 동전을 주었습니다. 이는 30명 * 5개 = 150개의 동전이 나눠줬습니다.\n2. 그런 다음 그 친구들이 손에 들고 있는 동전의 총 수를 알아보기 위해, 나눠준 동전의 수를 총 동전 수에서 뺍니다. 따라서, 150 - 246 = -96개의 동전이 남아있었습니다. 이는 현실적으로 말해집니다 (동전은 부족하지만, 이를 수학적으로는 계산됩니다).\n3. 그 친구가 몇 개의 동전을 잃어버렸다고 합니다. 이는 그 친구가 96개의 동전을 가졌다는 것을 나타냅니다 (부속된 마지못해석).\n4. 그 친구는 그 다음에 73개의 동전을 더 받습니다. 따라서, 그 친구가 가진 동전의 총 수를 알아보기 위해, 받은 동전의 수에 잃어버린 동전을 더합니다. 따라서, 96 + 73 = 169개의 동전.\n\n따라서, 그 친구는 169개의 동전을 가지고 있습니다.\n\n최종 답은: 169",
+      "right": false
+    },
+    {
+      "by": "phi3.5:latest",
+      "question": "A shop gets 36 boxes with 54 apples each. Half of the boxes are sold. From the rest, 38 apples go bad and are thrown away. Then 8 more boxes of the same size arrive. How many apples are in the shop?",
+      "expected": 1366,
+      "answer": "Step 1: Determine the number of boxes that are sold and remaining.\nThe shop gets 36 boxes, and half of them are sold. So, the number of boxes sold is 36 / 2 = 18 boxes. The remaining number of boxes is also 18 boxes.\n\nStep 2: Calculate the total number of apples in the remaining boxes before any go bad.\nEach box contains 54 apples, and there are 18 boxes left, so the total number of apples before any go bad is 18 boxes * 54 apples/box = 972 apples.\n\nStep 3: Account for the apples that go bad.\nFrom the remaining boxes, 38 apples go bad. So, the total number of good apples left is 972 apples - 38 apples = 934 apples.\n\nStep 4: Account for the additional boxes that arrive.\n8 more boxes arrive, each containing 54 apples. The total number of apples added from these boxes is 8 boxes * 54 apples/box = 432 apples.\n\nStep 5: Calculate the final total number of apples in the shop.\nAdd the good apples left (934 apples) to the apples from the new boxes (432 apples) to get the final total.\n934 apples + 432 apples = 1366 apples.\n\nThe final answer is 1366 apples.\n\n1366",
+      "right": true
+    },
+    {
+      "by": "phi3.5:latest",
+      "question": "미나는 동전 990개가 있습니다. 친구 30명에게 7개씩 준 뒤, 남은 동전을 그 친구들에게 똑같이 나눠 주었습니다. 그중 한 명이 동전 7개를 잃어버리고 53개를 주웠습니다. 그 친구가 가진 동전은 몇 개입니까?",
+      "expected": 79,
+      "answer": "1. 미나는 친구 30명에게 7개씩 준 뒤, 총 990개의 동전을 주었습니다:\n    990 = 30 * 7\n\n2. 이 때 그 친구가 가지고 있는 동전 수를 구합니다:\n    가진 동전 = 주었던 동전 - 주존 후 남은 동전\n    가진 동전 = 7 * 7 - 0\n    가진 동전 = 49\n\n3. 그 친구가 7개의 동전을 잃어버리고 53개를 주었습니다. 따라서 그 친구가 현재 가지고 있는 동전의 수는:\n    현재 가진 동전 = 49 - 7\n    현재 가진 동전 = 42\n\n따라서, 그 친구는 현재 42개의 동전을 가지고 있습니다.\n\n답: 42",
+      "right": false
+    },
+    {
+      "by": "phi3.5:latest",
+      "question": "A train travels 66 km each hour for 34 hours, turns around and goes back 72 km, then goes forward again at double the first speed for 5 hours. How many km is it from the start?",
+      "expected": 2832,
+      "answer": "Step 1: Calculate the distance traveled at the initial speed of 66 km/h for 34 hours.\nDistance = Speed × Time\nDistance = 66 km/h × 34 h = 2244 km\n\nStep 2: Calculate the distance traveled backward at the same speed for the same duration (34 hours).\nDistance = 66 km/h × 34 h = 2244 km\n\nStep 3: Calculate the distance traveled forward at double the initial speed for 5 hours.\nNew speed = 66 km/h × 2 = 132 km/h\nDistance = 132 km/h × 5 h = 660 km\n\nStep 4: Calculate the net distance from the starting point after the entire journey.\nSince the train traveled backward the same distance it initially went forward, we can subtract the backward distance from the forward distance to find the net distance from the starting point.\nNet distance = Forward distance - Backward distance\nNet distance = 660 km - 2244 km = -1584 km\n\nThe negative sign indicates that the train is 1584 km behind the starting point.\n\nThe final answer is: -1584 km\n\nNumber only: -1584",
+      "right": false
+    },
+    {
+      "by": "phi3.5:latest",
+      "question": "가게에 사과가 32개씩 든 상자가 14개 들어왔습니다. 상자의 절반을 팔았습니다. 남은 사과 중 80개가 상해서 버렸습니다. 그 뒤 같은 크기의 상자가 6개 더 들어왔습니다. 지금 가게에 있는 사과는 몇 개입니까?",
+      "expected": 336,
+      "answer": "1. 가게에서 32개의 상자에 사과가 들어왔고 상자의 절반을 팔았으니, 이 상자에는 32 / 2 = 16개의 사과가 들어있었습니다.\n2. 이 상자에서 80개의 사과가 상해서 버려, 이는 정확히 16 - 80 = -64개의 사과가 됩니다. 이는 논리적으로 불가능하므로, 오류가 생겼습니다. 이 단계에서는 16개의 사과가 80개 빼기가 아닙니다. 올바른 차까지는 16 - 80 = -64개가 되지 않습니다. 이는 상자에 사과가 부족한 상황을 나타냈으므로, 이는 -64개의 사과가 됩니다.\n\n이는 오류가 있으므로, 이를 수정해야 합니다:\n\n1. 만약 64개의 사과가 부족했다면 (16 - 64 = -64), 이는 논리적으로 불가능합니다. 이는 오타가 있으며, 이는 부족한 사과가 -64개가 됩니다. 이는 불가능합니다. 이는 올바르게 하면 16 - 64 = -48개가 됩니다. 이는 부족한 사과가 -48개임을 나타내고, 이는 상자에 사과를 보관하는 것이 아닙니다. 불가능한 -48개의 사과는 없으므로, 이는 오타가 있으며, 이는 부족한 사과가 -48개가 됩니다.\n\n이는 여전히 불가능한 오류입니다. 이는 부족한 사과가 -48개임을 나타내고, 이는 상자에 사과를 보관하는 것이 아닙니다. 불가능한 -48개의 사과는 없으므로, 이는 오타가 있으며, 이는 부족한 사과가 -48개입니다. 이는 불가능한 오류입니다.\n\n이는 여전히 불가능한 오류입니다. 이는 부족한 사과가 -48개임을 나타내고, 이는 상자에 사과를 보관하는 것이 아닙니다. 불가능한 -48개의 사과는 없으므로, 이는 오타가 있으며, 이는 부족한 사과가 -48개입니다. 이는 불가능한 오류입니다.\n\n이는 여전히 불가능한 오류입니다. 사과의 부족을 명확히기 위해서는 양의 수이어야 합니다. 이는 -64개가 되지 않으므로, 이는 오타가 있으며, 이는 부족한 사과가 -64개입니다. 이는 불가능한 오류입니다.\n\n이는",
+      "right": false
+    },
+    {
+      "by": "phi3.5:latest",
+      "question": "A shop gets 16 boxes with 66 apples each. Half of the boxes are sold. From the rest, 77 apples go bad and are thrown away. Then 6 more boxes of the same size arrive. How many apples are in the shop?",
+      "expected": 847,
+      "answer": "Step 1: Calculate the number of boxes sold:\nHalf of the 16 boxes are sold, so that's 16 / 2 = 8 boxes are sold.\n\nStep 2: Determine the number of boxes remaining:\nThere were originally 16 boxes, and 8 boxes were sold, so 16 - 8 = 8 boxes remain.\n\nStep 3: Calculate the total number of apples in the remaining boxes:\nEach box has 66 apples, so the remaining boxes have 8 * 66 = 528 apples.\n\nStep 4: Account for the apples that went bad:\n77 apples went bad, so we subtract that from the remaining apples: 528 - 77 = 451 apples are left after removing the bad ones.\n\nStep 5: Account for the new boxes that arrived:\n6 more boxes of the same size (66 apples each) arrive, so we add 6 * 66 = 396 apples to the remaining apples.\n\nStep 6: Calculate the final total number of apples in the shop:\nAdd the remaining good apples to the apples from the new boxes: 451 + 396 = 847 apples.\n\nThe final answer is 847 apples in the shop.\n\n847",
+      "right": true
+    },
+    {
+      "by": "phi3.5:latest",
+      "question": "미나는 동전 1152개가 있습니다. 친구 36명에게 7개씩 준 뒤, 남은 동전을 그 친구들에게 똑같이 나눠 주었습니다. 그중 한 명이 동전 7개를 잃어버리고 86개를 주웠습니다. 그 친구가 가진 동전은 몇 개입니까?",
+      "expected": 111,
+      "answer": "1단계: 한 명의 친구가 몇 개의 동전을 받은 후에 남은 동전을 결정합니다.\n\n미나는 7개의 동전을 한 명의 친구에게 준 뒤, 남은 동전이 86개입니다.\n\n2단계: 이 계산을 반대로 풀어봅니다.\n\n우리는 86 + 7 = 94를 계산해야 합니다. 이는 동전을 7개 주고 떼였던 후 남은 동전의 수입니다.\n\n3단계: 동전을 7으로 나눕니다.\n\n미나는 동전을 동일한 수를 친구들에게 나눠왔기 때문에, 94을 7로 나눕니다. 이 계산은 7이 94로 되돌아올 수 있는 숫자를 보여줍니다.\n\n94 ÷ 7 = 13 remainder 5\n\n이는 동전을 13개로 나눌 수 있고, 5개의 동전이 남습니다. 하지만, 미나는 동전을 정확한 수로 나눠올림이 가능했기 때문에, 나눌 수 있는 동전의 부수로 나머지(5)는 배정되지 않습니다.\n\n따라서, 한 명의 친구가 받은 동전의 수는 13개입니다.\n\n답: 13",
+      "right": false
+    },
+    {
+      "by": "phi3.5:latest",
+      "question": "Mina has 2244 coins. She gives 7 coins to each of her 34 friends, then splits what is left equally among those friends. One friend then loses 7 coins and finds 59. How many coins does that friend have?",
+      "expected": 118,
+      "answer": "Step 1: Calculate the total number of coins Mina gives to her 34 friends.\nMina gives 7 coins to each of her 34 friends, so we multiply 7 by 34.\n7 * 34 = 238 coins\n\nStep 2: Subtthy the total given away from Mina's initial amount of coins.\nMina has 2244 coins initially, so we subtract the 238 coins she gives away.\n2244 - 238 = 1996 coins remaining\n\nStep 3: Divide the remaining coins equally among her friends.\nEach friend gets 1996 / 34 = 59 coins (with no remainder, as 1996 is exactly divisible by 34).\n\nStep 4: Account for the lost coins and found coins for one friend.\nThe friend loses 7 coins but then finds 59 more coins.\nSo, the friend's final count is 59 (received) - 7 (lost) + 59 (found) = 115 coins\n\nThe answer is 115.\n\n115",
+      "right": false
+    },
+    {
+      "by": "phi3.5:latest",
+      "question": "가게에 사과가 97개씩 든 상자가 36개 들어왔습니다. 상자의 절반을 팔았습니다. 남은 사과 중 73개가 상해서 버렸습니다. 그 뒤 같은 크기의 상자가 3개 더 들어왔습니다. 지금 가게에 있는 사과는 몇 개입니까?",
+      "expected": 1964,
+      "answer": "1. 가게에서 상자의 절반을 판매했으니 97개의 사과 / 2 = 48.5개의 상자가 판매되었습니다. 하지만, 상자는 정수이므로 48개의 상자가 판매되었습니다.\n\n2. 남은 사과는 97 - 48 = 49개였습니다.\n\n3. 그러나 73개의 사과가 상해서 버려졌습니다. 따라서 남는 사과는 49 - 73 = -24개입니다. 이는 양의 사과가 부족한 것을 나타냅니다.\n\n4. 그 후, 3개의 같은 크기의 상자가 가게에 들어옵니다. 각 상자에는 49 / 3 = 16개(약값으로, 실제로는 16개와 1개가 발�are입니다)가 들어올 것으로 예상됩니다. 하지만, 상자는 정수이므로 첫 3개의 상자가 가게에 들어올 수 있습니다.\n\n49 - 3*16 = 1개의 사과가 가게에 남습니다.\n\n따라서, 가게에 남은 사과는 1개입니다.\n\n答案: 1",
+      "right": false
+    },
+    {
+      "by": "phi3.5:latest",
+      "question": "A train travels 57 km each hour for 26 hours, turns around and goes back 23 km, then goes forward again at double the first speed for 3 hours. How many km is it from the start?",
+      "expected": 1801,
+      "answer": "Step 1: Calculate the distance traveled at the initial speed of 57 km/h for 26 hours.\nDistance = Speed × Time\nDistance = 57 km/h × 26 h = 1482 km\n\nStep 2: Calculate the distance traveled backward for 23 km.\nDistance = 23 km (straight backward, so no need to divide by time)\n\nStep 3: Calculate the distance traveled at double the initial speed (114 km/h) for 3 hours.\nDistance = Speed × Time\nDistance = 114 km/h × 3 h = 342 km\n\nStep 4: Determine the net displacement from the starting point.\nSince the train travels 1482 km away from the starting point and then goes back 23 km, it would be 1459 km away if it had just stopped. However, it continues to move forward at the doubled speed for another 3 hours.\n\nDistance covered forward = 342 km\n\nStep 5: Calculate the final displacement from the starting point.\nFinal Displacement = 1459 km - (342 km - 23 km)\nFinal Displacement = 1459 km - 322 km\nFinal Displacement = 1137 km\n\nThe train is 1137 km away from the starting point.\n\n1137",
+      "right": false
+    },
+    {
+      "by": "phi3.5:latest",
+      "question": "미나는 동전 1984개가 있습니다. 친구 32명에게 8개씩 준 뒤, 남은 동전을 그 친구들에게 똑같이 나눠 주었습니다. 그중 한 명이 동전 8개를 잃어버리고 88개를 주웠습니다. 그 친구가 가진 동전은 몇 개입니까?",
+      "expected": 142,
+      "answer": "1. 미나는 동전 8개씩 31명에게 나눠주었습니다. 총 31 * 8 = 248개의 동전을 나눕니다.\n2. 한 명의 친구가 동전 88개를 가지고 있었습니다.\n3. 그 친구가 남기기 위해 처분한 동전의 수를 알아낸 거십니 ever를 더해야 합니다: 248 + 88 = 336개의 동전.\n4. 미나는 먼저 1984개의 동전이 있었습니다.\n5. 남은 동전의 수를 알아낸 수에서 초기 동전 수를 빼주면, 그 친구가 받은 동전의 수를 구해낼 수 있습니다: 336 - 1984 = -1416개의 동전.\n\n이는 예외적인 상황입니다 (동전이 부속품으로 출알될 수 있는 것은 가정 기준입니다). 그러나 수학적으로, 계산은 다음과 같습니다:\n\n-1416\n\n이는 양의 동전에 해답을 의미하는 것으로, 이는 실제로는 가능하지 않습니다. 수학적으로 올바른 답을 얻기 위해서는 수학적 작업이 오류가 있었음을 의미합니다. 다시 검통해봅시다:\n\n1. 미나는 31명에게 동전 8개씩 나눕니다: 31 * 8 = 248개의 동전.\n2. 그 친구가 동전 88개를 가지고 있었습니다.\n3. 미나는 나눕함 전에 총 동전의 수를 구해야 합니다: 248 + 88 = 336개의 동전.\n4. 미나가 시작할 때 동전이 있었습니다: 1984개의 동전.\n5. 미나가 받은 동전의 수를 구하려면, 초기 동전 수에서 알아낸 총 동전을 빼는 것입니다: 1984 - 336 = 1648개의 동전.\n\n따라서, 그 친구는 1648개의 동전을 받았습니다.\n\n최종 답은:\n\n1648",
+      "right": false
+    },
+    {
+      "by": "phi3.5:latest",
+      "question": "Mina has 2006 coins. She gives 8 coins to each of her 34 friends, then splits what is left equally among those friends. One friend then loses 8 coins and finds 64. How many coins does that friend have?",
+      "expected": 115,
+      "answer": "Step 1: Calculate the total number of coins Mina gives to her friends initially.\nMina gives 8 coins to each of her 34 friends, so she gives away a total of \\( 8 \\times 34 = 272 \\) coins.\n\nStep 2: Subtthy the given coins from her total collection.\nMina originally had 2006 coins, so after giving away 272 coins, she has \\( 2006 - 272 = 1734 \\) coins left.\n\nStep 3: Divide the remaining coins equally among her friends.\nSince she has 34 friends, each friend would get \\( \\frac{1734}{34} = 51 \\) coins if they were divided equally.\n\nStep 4: Account for the lost coins.\nOne friend loses 8 of their coins, so they would have \\( 51 - 8 = 43 \\) coins left.\n\nStep 5: Add the found coins to the remaining coins.\nThe friend then finds 64 more coins, so they now have \\( 43 + 64 = 107 \\) coins.\n\nThe final answer, which is the number of coins the friend has after losing some and finding more, is 107.\n\n107",
+      "right": false
+    },
+    {
+      "by": "phi3.5:latest",
+      "question": "기차가 한 시간에 25km씩 26시간을 달린 뒤, 방향을 돌려 60km를 되돌아갔습니다. 다시 앞으로 처음 속도의 두 배로 4시간을 달렸습니다. 출발한 곳에서 몇 km 떨어져 있습니까?",
+      "expected": 790,
+      "answer": "1. 기차가 한 시간에 25km를 달리고 26시간 동안 달린다면, 그들은 총 거리를 25km/h * 26h = 650km를 달립니다.\n2. 그들은 이 거리를 60km로 되돌린다.\n3. 이제 그들은 650km - 60km = 590km를 남겼습니다.\n4. 그들은 다시 앞으로 달리기로 돌아서 속도를 두 배로, 이는 이제 50km/h입니다.\n5. 이 속도로 50km/h에 4시간 달린다면, 그들은 추가로 50km/h * 4h = 200km를 달립니다.\n6. 이제 그들은 590km - 200km = 390km를 남겼습니다.\n\n따라서 기차는 출발한 곳에서 390km 떨어져 있습니다.\n\n390",
+      "right": false
+    },
+    {
+      "by": "phi3.5:latest",
+      "question": "Mina has 962 coins. She gives 4 coins to each of her 26 friends, then splits what is left equally among those friends. One friend then loses 4 coins and finds 22. How many coins does that friend have?",
+      "expected": 55,
+      "answer": "Step 1: Calculate the total number of coins Mina gives to her 26 friends.\nMina gives 4 coins to each of her 26 friends, so we multiply 4 by 26.\n4 * 26 = 104 coins\n\nStep 2: Subtthy the total number of coins given away from the initial amount Mina has.\nMina had 962 coins and gave away 104, so we subtract 104 from 962.\n962 - 104 = 858 coins\n\nStep 3: Calculate the number of coins each friend gets after Mina gives away the 104 coins.\nDivide the remaining 858 coins equally among her 26 friends.\n858 / 26 = 32.615384615384615 (since we can't split a coin, we'll consider that each friend gets 32 coins and there will be some coins left over)\n\nStep 4: Account for the lost coins.\nOne friend loses 4 coins, so we subtract 4 from the number of coins they initially received.\n32 (initially received) - 4 (lost) = 28 coins\n\nStep 5: Add the found coins to the friend's total.\nThe friend finds 22 coins, so we add 22 to the current total.\n28 (after losing some) + 22 = 50 coins\n\nSo, that friend has 50 coins in the end.\n\nThe final answer is:\n50",
+      "right": false
+    },
+    {
+      "by": "phi3.5:latest",
+      "question": "미나는 동전 1326개가 있습니다. 친구 34명에게 6개씩 준 뒤, 남은 동전을 그 친구들에게 똑같이 나눠 주었습니다. 그중 한 명이 동전 6개를 잃어버리고 46개를 주웠습니다. 그 친구가 가진 동전은 몇 개입니까?",
+      "expected": 79,
+      "answer": "1. 미나는 친구들에게 동전을 나눠준 후 남는 동전의 수를 알아보려면 먼저 총 동전의 수에서 주었던 동전의 수를 빼야합니다.\n\n미나는 총 1326개의 동전이 있었고, 6개씩 34명의 친구에게 나눈 뒤에서 46개의 동전을 남기기로 했습니다.\n\n1326 - 46 = 1280개의 동전을 주었습니다.\n\n이제, 이 1280개의 동전을 각 친구가 받은 동전의 수를 알아보려면 그 수를 친구 수(6)로 나눕니다.\n\n1280 ÷ 34 = 37개의 동전짜리 부분짜리 (1야, 나눌 때 30이 나머지예정이 됨).\n\n이 37개의 부분짜리로부터, 우리는 한 친구가 몇 개의 동전을 가졌는지 알아보려면 남은 동전을 고려해야 합니다.\n\n1280 - (37 * 6) = 1280 - 222 = 738개의 동전이 남아 있습니다.\n\n따라서, 한 친구는 6 + 738 = 744개의 동전을 가지고 있었습니다.\n\n답은:\n\n744",
+      "right": false
+    },
+    {
+      "by": "phi3.5:latest",
+      "question": "Mina has 1204 coins. She gives 6 coins to each of her 14 friends, then splits what is left equally among those friends. One friend then loses 6 coins and finds 36. How many coins does that friend have?",
+      "expected": 116,
+      "answer": "Step 1: Calculate the total number of coins Mina gives to her 14 friends.\nMina gives 6 coins to each of her 14 friends, so she gives away a total of 6 * 14 = 84 coins.\n\nStep 2: Subtthy the coins given away from the total number of coins Mina has.\nMina had 1204 coins, so after giving away 84, she has 1204 - 84 = 1120 coins left.\n\nStep 3: Divide the remaining coins equally among the 14 friends.\nEach friend would get 1120 / 14 = 80 coins.\n\nStep 4: Account for the lost and found coins by the one friend.\nOne friend loses 6 coins, but then finds 36 coins, so the net gain for that friend is 36 - 6 = 30 coins.\n\nStep 5: Add the net gain to the initial equal share for that friend.\nThe friend originally had 80 coins and gains 30 coins, so now has 80 + 30 = 110 coins.\n\nThe final answer is 110.",
+      "right": false
+    },
+    {
+      "by": "phi3.5:latest",
+      "question": "미나는 동전 1860개가 있습니다. 친구 20명에게 9개씩 준 뒤, 남은 동전을 그 친구들에게 똑같이 나눠 주었습니다. 그중 한 명이 동전 9개를 잃어버리고 32개를 주웠습니다. 그 친구가 가진 동전은 몇 개입니까?",
+      "expected": 116,
+      "answer": "1. 미나는 친구 20명에게 각 9개의 동전을 준 뒤, 총 9 x 20 = 180개의 동전을 나눠줍니다.\n2. 그녀는 동전을 나눠줘 남은 동전이 180 - 180 = 0개있었습니다.\n3. 그러나 한 명의 친구가 동전 32개를 잃어버려, 그녀가 가진 동전은 0 - 32 = -32개가 됩니다.\n\n이는 현실적으로 되지 않는다는 것을 의미하므로, 이 문제에는 암�in으로 가장 가능성 없는 해야 한다는 규칙이 있을 수 있습니다. 이 문제에 대한 정보나 맥락에 오반층이 있을 수 있습니다.\n\n반�s: 맥락을 다시 확인해보겠습니다:\n\n만약 미나가 동전을 주고먹게 되었다면, 그녀는 0개의 동전을 남기지 않았어야 합니다. 그녀의 친구가 32개를 잃는다면, 그는 32개를 받으려면 그노비지로 받아야 했습니다.\n\n정답은: -32.",
+      "right": false
+    },
+    {
+      "by": "three cells together",
+      "question": "A shop gets 16 boxes with 64 apples each. Half of the boxes are sold. From the rest, 65 apples go bad and are thrown away. Then 8 more boxes of the same size arrive. How many apples are in the shop?",
+      "expected": 959,
+      "answer": "959",
+      "right": true
+    },
+    {
+      "by": "three cells together",
+      "question": "미나는 동전 1216개가 있습니다. 친구 38명에게 3개씩 준 뒤, 남은 동전을 그 친구들에게 똑같이 나눠 주었습니다. 그중 한 명이 동전 3개를 잃어버리고 83개를 주웠습니다. 그 친구가 가진 동전은 몇 개입니까?",
+      "expected": 112,
+      "answer": "86",
+      "right": false
+    },
+    {
+      "by": "three cells together",
+      "question": "A shop gets 12 boxes with 97 apples each. Half of the boxes are sold. From the rest, 79 apples go bad and are thrown away. Then 4 more boxes of the same size arrive. How many apples are in the shop?",
+      "expected": 891,
+      "answer": "1. **Initial apples:** The shop starts with 12 boxes, and each box has 97 apples, so there are 12 * 97 = 1164 apples initially.\n\n2. **Boxes sold:** Half of the boxes are sold, which is 12 / 2 = 6 boxes.\n   Remaining boxes: 12 - 6 = 6 boxes\n\n3. **Apples remaining after sales:** The number of apples remaining is 6 * 97 = 582 apples.\n\n4. **Apples going bad:** 79 apples go bad from the 6 boxes.\n   Remaining apples after spoilage: 582 - 79 = 503 apples\n\n5. **New boxes arrive:** 4 more boxes arrive, each with 97 apples, so there are 4 * 97 = 388 apples.\n\n6. **Total apples:** The total number of apples in the shop is 503 + 388 = 891 apples.\n\n891",
+      "right": true
+    },
+    {
+      "by": "three cells together",
+      "question": "가게에 사과가 34개씩 든 상자가 24개 들어왔습니다. 상자의 절반을 팔았습니다. 남은 사과 중 68개가 상해서 버렸습니다. 그 뒤 같은 크기의 상자가 3개 더 들어왔습니다. 지금 가게에 있는 사과는 몇 개입니까?",
+      "expected": 442,
+      "answer": "510",
+      "right": false
+    },
+    {
+      "by": "three cells together",
+      "question": "A train travels 34 km each hour for 28 hours, turns around and goes back 69 km, then goes forward again at double the first speed for 3 hours. How many km is it from the start?",
+      "expected": 1087,
+      "answer": "Okay, let's break down this problem step by step.\n\n1. **Initial Journey:** The train travels at 34 km/hour for 28 hours.\n   * Distance covered = Speed × Time = 34 km/hour × 28 hours = 952 km\n\n2. **Return Journey:** The train turns around and goes back 69 km.\n   * Distance from start after return: 952 km - 69 km = 883 km\n\n3. **Second Journey:** The train goes forward at double the first speed (2 * 34 km/hour = 68 km/hour) for 3 hours.\n   * Distance covered = Speed × Time = 68 km/hour × 3 hours = 204 km\n   * Total distance from start: 883 km + 204 km = 1087 km\n\nAnswer: 1087",
+      "right": true
+    },
+    {
+      "by": "three cells together",
+      "question": "기차가 한 시간에 38km씩 18시간을 달린 뒤, 방향을 돌려 89km를 되돌아갔습니다. 다시 앞으로 처음 속도의 두 배로 3시간을 달렸습니다. 출발한 곳에서 몇 km 떨어져 있습니까?",
+      "expected": 823,
+      "answer": "823",
+      "right": true
+    },
+    {
+      "by": "three cells together",
+      "question": "A shop gets 24 boxes with 97 apples each. Half of the boxes are sold. From the rest, 21 apples go bad and are thrown away. Then 4 more boxes of the same size arrive. How many apples are in the shop?",
+      "expected": 1531,
+      "answer": "Okay, let's break down this problem step by step.\n\n1. **Initial apples:** The shop starts with 24 boxes * 97 apples/box = 2328 apples.\n\n2. **Boxes sold:** Half of the boxes are sold, so 24 boxes / 2 = 12 boxes are sold.\n\n3. **Remaining boxes:** The number of boxes remaining is 24 boxes - 12 boxes = 12 boxes.\n\n4. **Apples remaining after sales:** The number of apples remaining is 12 boxes * 97 apples/box = 1164 apples.\n\n5. **Apples going bad:** 21 apples go bad and are thrown away from the remaining 12 boxes. So, 1164 - 21 = 1143 apples remain.\n\n6. **New boxes arrive:** 4 more boxes arrive, each with 97 apples, so 4 boxes * 97 apples/box = 388 apples.\n\n7. **Total apples:** The total number of apples in the shop now is 1143 apples + 388 apples = 1531 apples.\n\n1531",
+      "right": true
+    },
+    {
+      "by": "three cells together",
+      "question": "미나는 동전 3572개가 있습니다. 친구 38명에게 5개씩 준 뒤, 남은 동전을 그 친구들에게 똑같이 나눠 주었습니다. 그중 한 명이 동전 5개를 잃어버리고 32개를 주웠습니다. 그 친구가 가진 동전은 몇 개입니까?",
+      "expected": 121,
+      "answer": "문제 풀이:\n\n1. 친구에게 준 총 동전 수: 38명 * 5개 = 190개\n2. 남은 동전 수: 3572개 - 190개 = 3382개\n3. 친구들에게 남은 동전 나누기 전, 38명 - 1명 = 37명에게 나누어줌. 남은 동전은 3382개 / 37 = 91개.\n4. 그 친구가 잃어버린 동전: 5개\n5. 그 친구가 찾은 동전: 32개 (문제에 5개 주웠다고 되어있으므로, 32 - 5 = 27개를 찾았다는 의미로 해석)\n6. 그 친구가 가진 동전 수: 91개 + 27개 = 118개\n\n정답: 118",
+      "right": false
+    },
+    {
+      "by": "three cells together",
+      "question": "Mina has 1148 coins. She gives 7 coins to each of her 28 friends, then splits what is left equally among those friends. One friend then loses 7 coins and finds 30. How many coins does that friend have?",
+      "expected": 64,
+      "answer": "1148",
+      "right": false
+    },
+    {
+      "by": "three cells together",
+      "question": "기차가 한 시간에 94km씩 38시간을 달린 뒤, 방향을 돌려 38km를 되돌아갔습니다. 다시 앞으로 처음 속도의 두 배로 3시간을 달렸습니다. 출발한 곳에서 몇 km 떨어져 있습니까?",
+      "expected": 4098,
+      "answer": "3572km + (-38km) + 564km = 3572km - 38km + 564km = 3534km + 564km = 4098km\n\n4098",
+      "right": true
+    },
+    {
+      "by": "three cells together",
+      "question": "A shop gets 32 boxes with 96 apples each. Half of the boxes are sold. From the rest, 39 apples go bad and are thrown away. Then 5 more boxes of the same size arrive. How many apples are in the shop?",
+      "expected": 1977,
+      "answer": "3072",
+      "right": false
+    },
+    {
+      "by": "three cells together",
+      "question": "가게에 사과가 93개씩 든 상자가 34개 들어왔습니다. 상자의 절반을 팔았습니다. 남은 사과 중 23개가 상해서 버렸습니다. 그 뒤 같은 크기의 상자가 7개 더 들어왔습니다. 지금 가게에 있는 사과는 몇 개입니까?",
+      "expected": 2209,
+      "answer": "5231",
+      "right": false
+    },
+    {
+      "by": "three cells together",
+      "question": "Mina has 1274 coins. She gives 6 coins to each of her 26 friends, then splits what is left equally among those friends. One friend then loses 6 coins and finds 83. How many coins does that friend have?",
+      "expected": 126,
+      "answer": "126",
+      "right": true
+    },
+    {
+      "by": "three cells together",
+      "question": "미나는 동전 2460개가 있습니다. 친구 30명에게 5개씩 준 뒤, 남은 동전을 그 친구들에게 똑같이 나눠 주었습니다. 그중 한 명이 동전 5개를 잃어버리고 73개를 주웠습니다. 그 친구가 가진 동전은 몇 개입니까?",
+      "expected": 150,
+      "answer": "2378",
+      "right": false
+    },
+    {
+      "by": "three cells together",
+      "question": "A shop gets 36 boxes with 54 apples each. Half of the boxes are sold. From the rest, 38 apples go bad and are thrown away. Then 8 more boxes of the same size arrive. How many apples are in the shop?",
+      "expected": 1366,
+      "answer": "1366",
+      "right": true
+    },
+    {
+      "by": "three cells together",
+      "question": "미나는 동전 990개가 있습니다. 친구 30명에게 7개씩 준 뒤, 남은 동전을 그 친구들에게 똑같이 나눠 주었습니다. 그중 한 명이 동전 7개를 잃어버리고 53개를 주웠습니다. 그 친구가 가진 동전은 몇 개입니까?",
+      "expected": 79,
+      "answer": "72",
+      "right": false
+    },
+    {
+      "by": "three cells together",
+      "question": "A train travels 66 km each hour for 34 hours, turns around and goes back 72 km, then goes forward again at double the first speed for 5 hours. How many km is it from the start?",
+      "expected": 2832,
+      "answer": "Okay, let's break down this problem step-by-step.\n\n1. **Initial Journey:** The train travels 66 km/hour for 34 hours. Distance = 66 km/hour * 34 hours = 2244 km.\n\n2. **Return Journey:** The train turns around and goes back 72 km.  This reduces the distance from the start by 72 km.  So, the distance from the start is now 2244 km - 72 km = 2172 km.\n\n3. **Second Journey:** The train goes forward at double the first speed, so 66 km/hour * 2 = 132 km/hour. It travels for 5 hours. Distance = 132 km/hour * 5 hours = 660 km.\n\n4. **Final Distance:** The total distance from the start is the distance after the return journey plus the distance of the second journey: 2172 km + 660 km = 2832 km.\n\nAnswer:\n2832",
+      "right": true
+    },
+    {
+      "by": "three cells together",
+      "question": "가게에 사과가 32개씩 든 상자가 14개 들어왔습니다. 상자의 절반을 팔았습니다. 남은 사과 중 80개가 상해서 버렸습니다. 그 뒤 같은 크기의 상자가 6개 더 들어왔습니다. 지금 가게에 있는 사과는 몇 개입니까?",
+      "expected": 336,
+      "answer": "[failed] phi3.5:latest did not answer within 300 seconds.",
+      "right": false
+    },
+    {
+      "by": "three cells together",
+      "question": "A shop gets 16 boxes with 66 apples each. Half of the boxes are sold. From the rest, 77 apples go bad and are thrown away. Then 6 more boxes of the same size arrive. How many apples are in the shop?",
+      "expected": 847,
+      "answer": "1. **Initial apples:** 16 boxes * 66 apples/box = 1056 apples\n2. **Boxes sold:** 16 boxes / 2 = 8 boxes sold\n3. **Apples remaining after sales:** 1056 apples - (8 boxes * 66 apples/box) = 1056 - 528 = 528 apples\n4. **Apples going bad:** 77 apples\n5. **Apples remaining after spoilage:** 528 apples - 77 apples = 451 apples\n6. **New boxes:** 6 boxes\n7. **Apples from new boxes:** 6 boxes * 66 apples/box = 396 apples\n8. **Total apples:** 451 apples + 396 apples = 847 apples\n\n847",
+      "right": true
+    },
+    {
+      "by": "three cells together",
+      "question": "미나는 동전 1152개가 있습니다. 친구 36명에게 7개씩 준 뒤, 남은 동전을 그 친구들에게 똑같이 나눠 주었습니다. 그중 한 명이 동전 7개를 잃어버리고 86개를 주웠습니다. 그 친구가 가진 동전은 몇 개입니까?",
+      "expected": 111,
+      "answer": "79",
+      "right": false
+    },
+    {
+      "by": "three cells together",
+      "question": "Mina has 2244 coins. She gives 7 coins to each of her 34 friends, then splits what is left equally among those friends. One friend then loses 7 coins and finds 59. How many coins does that friend have?",
+      "expected": 118,
+      "answer": "Okay, let's break this problem down step by step.\n\n1. **Initial coins:** Mina starts with 2244 coins.\n2. **Coins given to friends:** She gives 7 coins to each of her 34 friends, so she gives away 7 * 34 = 238 coins.\n3. **Coins remaining after giving to friends:** Mina has 2244 - 238 = 2006 coins remaining.\n4. **Splitting remaining coins:** Mina splits the remaining 2006 coins equally among her 34 friends.  Each friend gets 2006 / 34 = 58 coins (with a remainder of 18, but we ignore the remainder as the question specifies the remaining coins are split).\n5. **First friend's coins after splitting:** The first friend has 58 coins.\n6. **First friend loses coins:** The first friend loses 7 coins, so the friend has 58 - 7 = 51 coins.\n7. **First friend finds coins:** The first friend finds 59 coins, so the friend has 51 + 59 = 110 coins.\n\n110",
+      "right": false
+    },
+    {
+      "by": "three cells together",
+      "question": "가게에 사과가 97개씩 든 상자가 36개 들어왔습니다. 상자의 절반을 팔았습니다. 남은 사과 중 73개가 상해서 버렸습니다. 그 뒤 같은 크기의 상자가 3개 더 들어왔습니다. 지금 가게에 있는 사과는 몇 개입니까?",
+      "expected": 1964,
+      "answer": "3462",
+      "right": false
+    },
+    {
+      "by": "three cells together",
+      "question": "A train travels 57 km each hour for 26 hours, turns around and goes back 23 km, then goes forward again at double the first speed for 3 hours. How many km is it from the start?",
+      "expected": 1801,
+      "answer": "Okay, let's break this problem down step-by-step to determine the final distance of the train from its starting point.\n\n1. **Initial Journey:** The train travels at 57 km/hour for 26 hours.\n   * Distance = Speed × Time = 57 km/hour × 26 hours = 1482 km.\n   * The train is now 1482 km away from the starting point.\n\n2. **Return Journey:** The train returns 23 km.\n   * Distance traveled back = 23 km.\n   * New distance from the starting point = 1482 km - 23 km = 1459 km.\n\n3. **Forward Journey at Double Speed:** The train then travels forward at double the original speed (57 km/hour * 2 = 114 km/hour) for 3 hours.\n   * Distance = Speed × Time = 114 km/hour × 3 hours = 342 km.\n   * This distance is added to the current distance.\n   * New distance from the starting point = 1459 km + 342 km = 1801 km.\n\nAnswer:\n1801",
+      "right": true
+    },
+    {
+      "by": "three cells together",
+      "question": "미나는 동전 1984개가 있습니다. 친구 32명에게 8개씩 준 뒤, 남은 동전을 그 친구들에게 똑같이 나눠 주었습니다. 그중 한 명이 동전 8개를 잃어버리고 88개를 주웠습니다. 그 친구가 가진 동전은 몇 개입니까?",
+      "expected": 142,
+      "answer": "1984 - 32 * 8 = 1984 - 256 = 1728 (남은 동전)\n1728 / 32 = 54 (각 친구에게 받은 동전 수)\n잃어버린 후 주운 동전을 포함한 동전 수 = 54 + 88 = 142\n잃어버린 동전 8개를 빼면 = 142 - 8 = 134\n\n134",
+      "right": false
+    },
+    {
+      "by": "three cells together",
+      "question": "Mina has 2006 coins. She gives 8 coins to each of her 34 friends, then splits what is left equally among those friends. One friend then loses 8 coins and finds 64. How many coins does that friend have?",
+      "expected": 115,
+      "answer": "Let's recalculate step by step.\n\n1. **Coins given to friends:** Mina gives 8 coins to each of her 34 friends, so she gives away a total of 8 * 34 = 272 coins.\n\n2. **Coins remaining:** Mina started with 2006 coins and gave away 272, leaving her with 2006 - 272 = 1734 coins.\n\n3. **Coins split equally:** She splits the remaining 1734 coins equally among the 34 friends. Each friend receives 1734 / 34 = 51 coins with a remainder of 0. \n\n4. **First friend’s initial coins:** The first friend initially received 8 coins + 51 coins = 59 coins.\n\n5. **Change in coins:** The first friend loses 8 coins and then finds 64 coins, resulting in a net change of 64 - 8 = 56 coins.\n\n6. **Final coin count:** The first friend’s final coin count is 59 + 56 = 115 coins.\n\n115",
+      "right": true
+    },
+    {
+      "by": "three cells together",
+      "question": "기차가 한 시간에 25km씩 26시간을 달린 뒤, 방향을 돌려 60km를 되돌아갔습니다. 다시 앞으로 처음 속도의 두 배로 4시간을 달렸습니다. 출발한 곳에서 몇 km 떨어져 있습니까?",
+      "expected": 790,
+      "answer": "850",
+      "right": false
+    },
+    {
+      "by": "three cells together",
+      "question": "Mina has 962 coins. She gives 4 coins to each of her 26 friends, then splits what is left equally among those friends. One friend then loses 4 coins and finds 22. How many coins does that friend have?",
+      "expected": 55,
+      "answer": "90",
+      "right": false
+    },
+    {
+      "by": "three cells together",
+      "question": "미나는 동전 1326개가 있습니다. 친구 34명에게 6개씩 준 뒤, 남은 동전을 그 친구들에게 똑같이 나눠 주었습니다. 그중 한 명이 동전 6개를 잃어버리고 46개를 주웠습니다. 그 친구가 가진 동전은 몇 개입니까?",
+      "expected": 79,
+      "answer": "34명에게 6개씩 준 후 남은 동전은 1326 - (34 * 6) = 1326 - 204 = 1122개 입니다.\n\n남은 동전을 34명에게 똑같이 나눠주므로 각 친구에게 돌아가는 동전의 개수는 1122 / 34 = 33개 입니다.\n\n하지만 한 친구는 6개를 잃어버렸고 46개를 주웠으므로, 그 친구가 가진 동전은 33 + 46 - 6 = 73개 입니다.\n\n73",
+      "right": false
+    },
+    {
+      "by": "three cells together",
+      "question": "Mina has 1204 coins. She gives 6 coins to each of her 14 friends, then splits what is left equally among those friends. One friend then loses 6 coins and finds 36. How many coins does that friend have?",
+      "expected": 116,
+      "answer": "110",
+      "right": false
+    },
+    {
+      "by": "three cells together",
+      "question": "미나는 동전 1860개가 있습니다. 친구 20명에게 9개씩 준 뒤, 남은 동전을 그 친구들에게 똑같이 나눠 주었습니다. 그중 한 명이 동전 9개를 잃어버리고 32개를 주웠습니다. 그 친구가 가진 동전은 몇 개입니까?",
+      "expected": 116,
+      "answer": "미나가 친구들에게 준 동전의 총 개수: 1860개\n친구 20명에게 준 동전의 개수: 1860개 / 20 = 93개\n남은 동전의 개수: 1860개 - 93개 = 1767개\n잃어버린 동전의 개수: 9개\n주운 동전의 개수: 32개\n잃어버린 후 주운 동전 포함된 동전의 개수: 1767 + 9 + 32 = 1808개\n잃어버린 동전 9개를 주운 사람이 가져간 동전의 개수: 1808 - 9 = 1799개\n또는\n잃어버린 동전 9개에서 주운 동전 32개를 빼면, 9 - 32 = -23개 이므로, 이 계산은 잘못됨.\n\n처음부터 다시 계산함.\n20명에게 9개씩 나누어 준 후 남은 동전: 1860 - (20 * 9) = 1860 - 180 = 980개\n잃어버린 후 주운 동전 포함된 동전의 개수: 980 + 9 + 32 = 1021개\n그 친구가 가진 동전: 1021개\n\n32",
+      "right": false
+    }
+  ]
+}

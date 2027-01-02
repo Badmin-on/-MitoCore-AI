@@ -30,6 +30,8 @@ MitoCore-AI addresses the "VRAM Wall" by treating model serving as a biological 
 ---
 
 ## ⚡ What Works Today
+![MitoCore-AI chat screen with the work of each cell opened](./docs/screenshot.png)
+
 - **Three cells in a row:** Matrix drafts an answer, Synth reviews the draft, and Cortex writes the final answer from both.
 - **Visible work:** the screen follows each cell as it finishes, and you can open what each one wrote.
 - **Short memory:** the last few messages are sent along with each question.
@@ -82,7 +84,16 @@ MitoCore-AI is based on original research conducted within the Antigravity Hub e
 ## 📊 Benchmarks
 There are no verified figures that show a gain yet. Earlier numbers were removed because their raw results were not published. The figures in the research paper have the same limit.
 
-**First result, 2027-01-01:** on a laptop with an 8 GB RTX 4070, the three cells together were no more accurate than `gemma3:4b` alone on arithmetic questions, and took more than three times as long. Whether cooperating small models can beat one model is still an open question here.
+**First result, 2027-01-01,** on a laptop with an 8 GB RTX 4070. These are the 16 arithmetic questions with clear wording:
+
+| Setup | `gemma3:4b` alone | Three cells together |
+|---|---|---|
+| All cells `gemma3:4b` (default) | 9 right, 3.6s each | 9 right, 12.4s each |
+| `phi3.5` as the reviewer | 11 right, 4.8s each | 10 right, 44.4s each |
+
+The cells showed no gain in this small test, and took more than three times as long. Whether cooperating small models can beat one model is still an open question here.
+
+Each run had 30 questions. 14 of them, about coins, were worded unclearly and are not counted above. That wording has since been fixed. The times cover all 30. Every question and answer: [default](./docs/benchmark-default.json), [phi3.5 as reviewer](./docs/benchmark-phi-review.json).
 
 To measure it on your own computer, start Ollama and run:
 ```powershell
